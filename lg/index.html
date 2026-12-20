@@ -56,15 +56,15 @@ nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{widt
 #hero{display:flex;align-items:center}
 #hero,.bar{cursor:pointer}
 #hero .details{display:block}
-.bar .zoom,.zoom{cursor:zoom-in;flex:none}
-.zoom img{display:block;aspect-ratio:1}
+.zoom{cursor:zoom-in;flex:none}
+.zoom img,.art img,.bar img{display:block;aspect-ratio:1}
 #photo{width:min(94vw,88dvh,1000px);max-width:none;max-height:none;height:auto;aspect-ratio:1;overflow:visible;border-radius:6px;background:transparent;cursor:zoom-out}
 #photo::backdrop{background:#09090be6;backdrop-filter:blur(8px)}
 #photo img{width:100%;height:100%;object-fit:contain;border-radius:6px}
 #photo .close{background:#141416cc;width:40px;height:40px;top:8px;right:8px}
 </style>
 <header><button class=zoom aria-label="Enlarge artist photo"><img id=avatar alt=""></button><div><div class=brand><svg aria-hidden="true" viewBox="0 0 1440 640"><path d="M0 640V0H192L640 448V0H800V640H608L160 192V640ZM880 48L1040 208L1248 0H1440V640H1280V192L1040 432L880 272Z"/></svg><h1></h1></div><p></p></div><nav aria-label="Social profiles"></nav></header>
-<main><div id=hero></div><h2>My songs</h2><section></section></main>
+<main><button id=hero></button><h2>My songs</h2><section></section></main>
  <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><button class=zoom aria-label="Enlarge artwork"><img alt=""></button><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
 <dialog id=photo aria-label="Full size image"><button class=close aria-label="Close photo" autofocus></button><img alt=""></dialog>
 <script src="content.js?v=21"></script><script src="lg/release.js?v=3"></script>
@@ -146,7 +146,7 @@ zoomable(q('.cover .zoom'));
 photo.onclick=()=>photo.close();
 photo.onclose=()=>{if(typeof syncMotion==='function')syncMotion()};
 const latest=A.releases[0],hero=q('#hero');
-hero.style.setProperty('--art','url("'+latest.cover+'")');const art=add(hero,'button');art.className='art';img(art,latest.cover);
+hero.style.setProperty('--art','url("'+latest.cover+'")');const art=add(hero,'span');art.className='art';img(art,latest.cover);
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const video=add(art,'video');
 video.muted=true;video.loop=true;video.playsInline=true;
@@ -167,14 +167,14 @@ function label(node,title){
  if(title===latest.title){node.textContent=title.slice(0,-1);add(node,'span','s').className='accent'}
 }
 const live=Object.keys(latest.links).length>0;
-zoomable(art,latest.title);let info=add(hero,'button');info.className='details';
+let info=add(hero,'span');info.className='details';
 add(info,'em',live?'Latest release':'New single · 31 Dec 2026');
 label(add(info,'strong'),latest.title);
 add(info,'i',live?'Listen now ↗︎':'Read lyrics');
 hero.onclick=()=>show(latest);
 for(const song of A.releases){
- let row=add(q('section'),'div');row.className='bar';
- const thumb=add(row,'button');img(thumb,song.cover);zoomable(thumb,song.title);const titleBtn=add(row,'button');label(add(titleBtn,'b'),song.title);
+ let row=add(q('section'),'button');row.className='bar';
+ img(row,song.cover);label(add(row,'b'),song.title);
  row.onclick=()=>show(song)
 }
 </script>
