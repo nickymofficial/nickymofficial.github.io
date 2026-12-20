@@ -3,7 +3,30 @@ const songs = new Set(["dispersion","toxic","we-re-back-again","disaster","trait
 const platforms = new Set(["instagram","tiktok","spotify","youtube","youtubeMusic","soundcloud","appleMusic","amazonMusic","amazonStore","deezer","tidal","pandora","itunes","anghami","yandexMusic"]);
 const schema = "CREATE TABLE IF NOT EXISTS counts(day TEXT, page TEXT, event TEXT, song TEXT, platform TEXT, country TEXT, hits INTEGER NOT NULL, PRIMARY KEY(day,page,event,song,platform,country)) WITHOUT ROWID";
 const headers = {"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store"};
+async function exportStats(env){
+ if(!env.STATS_GITHUB_TOKEN)return;
+ const base='https://api.github.com/repos/nickymofficial/nicky-m-stats';
+ const headers={Authorization:'Bearer '+env.STATS_GITHUB_TOKEN,'User-Agent':'Nicky-M-Stats',Accept:'application/vnd.github+json'};
+ const repo=await fetch(base,{headers,redirect:'error'});
+ if(!repo.ok)throw Error('Stats repository unavailable');
+ const meta=await repo.json();
+ if(meta.private!==true||String(meta.id)!=='1504662233')throw Error('Private repository required');
+ await env.DB.prepare(schema).run();
+ const months=await env.DB.prepare("SELECT DISTINCT substr(day,1,7) AS m FROM counts ORDER BY m DESC LIMIT 2").all();
+ for(const {m} of months.results){
+  const rows=await env.DB.prepare("SELECT day,page,event,song,platform,country,hits FROM counts WHERE day BETWEEN ? AND ? ORDER BY day,page,event,song,platform,country").bind(m+'-01',m+'-31').all();
+  const content=btoa(JSON.stringify(rows.results,null,1));
+  const url=base+'/contents/reports/'+m+'.json';
+  const prev=await fetch(url,{headers,redirect:'error'});
+  if(!prev.ok&&prev.status!==404)throw Error('Cannot read previous report');
+  const old=prev.ok?await prev.json():{};
+  if(old.content?.replace(/\s/g,'')===content)continue;
+  const write=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},redirect:'error',body:JSON.stringify({message:'Update music analytics '+m,content,sha:old.sha})});
+  if(!write.ok)throw Error('Export failed '+write.status);
+ }
+}
 export default {
+ async scheduled(event,env){await exportStats(env)},
  async fetch(req,env){
   const path=new URL(req.url).pathname;
   if(path==="/" && req.method==="GET"){

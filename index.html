@@ -63,8 +63,30 @@ function img(parent,path,alt=''){let el=add(parent,'img');el.src=path;el.alt=alt
 q('h1').textContent=A.name;q('p').textContent=A.bio;q('#avatar').src=A.avatar;
 for(const key of ['instagram','soundcloud','tiktok','spotify','youtubeMusic','youtube'])img(link(q('nav'),'',A.socials[key]),'assets/'+key.toLowerCase()+'.svg',names[key]);
 
+function countEvent(event,song='',platform=''){
+ if(location.origin!=='https://nickymofficial.github.io'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
+ fetch('https://nickymofficial-github-io.nicky-m.workers.dev/collect',{
+  method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',
+  body:JSON.stringify({page:'home',event,song,platform})
+ }).catch(()=>{});
+}
+countEvent('view');
+function outbound(e){
+ if(e.type==='auxclick'&&e.button!==1)return;
+ const a=e.target.closest('a');
+ if(!a)return;
+ if(a.dataset.platform)countEvent('stream',a.dataset.song,a.dataset.platform);
+ else if(a.closest('nav')){
+  const key=Object.keys(A.socials).find(k=>new URL(A.socials[k]).href===a.href);
+  if(key)countEvent('social','',key);
+ }
+}
+document.addEventListener('click',outbound);
+document.addEventListener('auxclick',outbound);
 function show(song,lyrics=false){
  q('dialog h3').textContent=song.title;
+ if(!modal.open)countEvent('open',song.id);
+ if(lyrics&&(!modal.open||q('#lyrics').getAttribute('aria-pressed')!=='true'))countEvent('lyrics',song.id);
  q('.switch').hidden=!song.lyrics?.trim();
  q('#lyrics').setAttribute('aria-pressed',lyrics);
  q('#listen').setAttribute('aria-pressed',!lyrics);
@@ -82,6 +104,7 @@ function show(song,lyrics=false){
  }
  else for(const [key,url] of Object.entries(song.links)){
  let a=link(box,'',url),icon=key==='amazonStore'?'amazonmusic':key.toLowerCase();
+ a.dataset.song=song.id;a.dataset.platform=key;
  if(['anghami','yandexMusic'].includes(key))add(a,'b',key==='anghami'?'A':'Я');
  else img(a,'assets/'+icon+'.svg');
  add(a,'span',names[key]||key)

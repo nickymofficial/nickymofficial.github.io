@@ -11,5 +11,10 @@
       "binding": "DB",
       "database_name": "nicky-m-stats-db"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": [
+      "7 * * * *"
+    ]
+  }
 }
