@@ -1,6 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nicky M — Music</title><link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(94%,880px);background:#f7f6f2;color:#181719;font:16px Arial,sans-serif;padding:5vh 0}header,nav,button,.bar,dialog a{display:flex;align-items:center}header{gap:18px;margin:0 1% 32px}#avatar{width:82px;border-radius:50%}h1,h2,p{margin:0}h1{font-size:44px;letter-spacing:-3px}p,small{color:#686566}p{margin-top:4px;font-size:14px}nav{margin-left:auto}nav a{padding:11px}nav img{filter:brightness(0);width:26px;display:block}button,a{cursor:pointer;color:inherit;text-decoration:none}button{font:inherit;background:none;border:none;text-align:left;padding:0}nav a:hover,dialog a:hover{color:#ba1723;opacity:.82}
+*{box-sizing:border-box}body{margin:auto;width:min(94%,880px);background:#fffafa;color:#181719;font:16px Arial,sans-serif;padding:5vh 0}header,nav,button,.bar,dialog a{display:flex;align-items:center}header{gap:18px;margin:0 1% 32px}#avatar{width:82px;border-radius:50%}h1,h2,p{margin:0}h1{font-size:44px;letter-spacing:-3px}p,small{color:#686566}p{margin-top:4px;font-size:14px}nav{margin-left:auto}nav a{padding:11px}nav img{filter:brightness(0);width:26px;display:block}button,a{cursor:pointer;color:inherit;text-decoration:none}button{font:inherit;background:none;border:none;text-align:left;padding:0}nav a:hover,dialog a:hover{color:#ba1723;opacity:.82}
 #hero{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:5%;gap:7%;background:#100c14;color:white;border-radius:20px}
 #hero:before{content:'';position:absolute;inset:-30%;background:var(--art) center/cover;filter:blur(50px);opacity:.54;z-index:-1}
 #hero img{width:39%;box-shadow:0 12px 32px #0005;border-radius:5px}
@@ -99,13 +99,20 @@ for(const song of A.releases){
 }
 </script>
 <style>
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(ellipse 73% 63% at 5% 0%,#fff 12%,#ffffffdf 35%,transparent 86%),
+ radial-gradient(ellipse 90% 68% at 77% 17%,#ffd6d966,transparent 85%),
+ linear-gradient(158deg,#fff2f2 0%,#fffafa 49%,#eef1fa 100%)}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
-#snow span{position:absolute;top:-8px;background:white;border-radius:50%;box-shadow:0 0 2px 1px #7996b142;animation:fall linear infinite}
+#snow span{position:absolute;top:-26px;filter:drop-shadow(0 0 1px #65779abd);animation:fall linear infinite}
+#snow svg{width:100%;display:block;animation:spin 29s linear infinite}
+#snow span:nth-child(even) svg{animation-direction:reverse;animation-duration:43s}
+@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fall{
   0%{transform:translate(0,0)}
   32%{transform:translate(var(--drift),33vh)}
   68%{transform:translate(-7px,69vh)}
-  100%{transform:translate(var(--drift),calc(100vh + 18px))}
+  100%{transform:translate(var(--drift),calc(100vh + 54px))}
 }
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
@@ -113,14 +120,16 @@ for(const song of A.releases){
 <script>
 {
  const snow=document.getElementById('snow');
- const count=Math.max(18,Math.min(55,Math.round(innerWidth*innerHeight/18500)));
+ const count=Math.max(13,Math.min(38,Math.round(innerWidth*innerHeight/28000)));
  for(let i=0;i<count;i++){
    const flake=document.createElement('span');
    const depth=Math.random(),duration=35-18*depth;
+   const arm=['M0 0V-14 M-4 -10L0 -6L4 -10 M-3 -13L0 -10L3 -13','M0 0V-14 M-4 -11L0 -7L4 -11 M0 -5L4.33 -2.5','M0 0V-14 M-3 -12L0 -9L3 -12 M-3 -7L0 -4L3 -7'][i%3];
+   flake.innerHTML='<svg viewBox="-16 -16 32 32" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+Array.from({length:6},(_,j)=>'<path transform="rotate('+j*60+')" d="'+arm+'"/>').join('')+'</svg>';
    flake.style.cssText=`
      left:${(i+Math.random())*100/count}%;
-     width:${2+depth*3}px;aspect-ratio:1;
-     opacity:${.35+depth*.47};
+     width:${13+depth*10}px;aspect-ratio:1;
+     opacity:${.38+depth*.36};
      --drift:${9+Math.random()*24}px;
      animation-duration:${duration}s;
      animation-delay:-${Math.random()*duration}s;`;
