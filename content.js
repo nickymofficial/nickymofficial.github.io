@@ -28,6 +28,7 @@ window.ARTIST = {
         "pandora": "https://www.pandora.com/TR:209013997",
         "shazam": "https://www.shazam.com/song/6788367230/dispersion",
         "itunes": "https://geo.music.apple.com/ua/album/_/6788367226?i=6788367230&mt=1&app=itunes&ls=1",
+        "anghami": "https://play.anghami.com/song/1287873794",
         "amazonStore": "https://amazon.com/dp/B0H7XJ1VKF"
       }
     },
