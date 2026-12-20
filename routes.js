@@ -29,9 +29,14 @@
    history.pushState({songPopup:true}, '', path(song));
    render();
  }
- hero.onclick = () => openSong(latest);
- document.querySelectorAll('section .bar').forEach((row,i) => {
-   row.onclick = () => openSong(A.releases[i]);
+ document.querySelectorAll('#hero, section .bar').forEach(link => {
+   link.onclick = event => {
+     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+     const song = A.releases.find(item => path(item) === link.pathname);
+     if (!song) return;
+     event.preventDefault();
+     openSong(song);
+   };
  });
  modal.addEventListener('close', () => {
    if (!modal.open && current()) history.back();

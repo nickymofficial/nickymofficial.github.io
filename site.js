@@ -80,8 +80,3 @@ photo.onclose=()=>{if(typeof syncMotion==='function')syncMotion()};
 const latest=A.releases[0],hero=q('#hero');
 hero.style.setProperty('--art','url("'+latest.cover+'")');const art=add(hero,'span');art.className='art';img(art,latest.cover);
 let info=add(hero,'span');info.className='details';add(info,'em','Latest release');add(info,'strong',latest.title);add(info,'i','Listen now ↗︎');
-for(const song of A.releases){
- let row=add(q('section'),'button');row.className='bar';
- img(row,song.cover);add(row,'b',song.title);
-
-}

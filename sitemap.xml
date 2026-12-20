@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://nickymofficial.github.io/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nickymofficial.github.io/</loc></url>
+  <url><loc>https://nickymofficial.github.io/dispersion/</loc></url>
+  <url><loc>https://nickymofficial.github.io/toxic/</loc></url>
+  <url><loc>https://nickymofficial.github.io/we-re-back-again/</loc></url>
+  <url><loc>https://nickymofficial.github.io/disaster/</loc></url>
+  <url><loc>https://nickymofficial.github.io/traitors/</loc></url>
+  <url><loc>https://nickymofficial.github.io/restart/</loc></url>
+  <url><loc>https://nickymofficial.github.io/get-out/</loc></url>
+</urlset>

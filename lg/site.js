@@ -11,7 +11,7 @@ function countEvent(event,song='',platform=''){
  if(location.origin!=='https://nickymofficial.github.io'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
  fetch('https://nickymofficial-github-io.nicky-m.workers.dev/collect',{
   method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',
-  body:JSON.stringify({page:'lg',event,song,platform})
+  body:JSON.stringify({page:location.pathname.startsWith('/lg/')?'lg':'home',event,song,platform})
  }).catch(()=>{});
 }
 countEvent('view');
@@ -105,9 +105,3 @@ let info=add(hero,'span');info.className='details';
 add(info,'em',live?'Latest release':'New single · 31 Dec 2026');
 label(add(info,'strong'),latest.title);
 add(info,'i',live?'Listen now ↗︎':'Read lyrics');
-
-for(const song of A.releases){
- let row=add(q('section'),'button');row.className='bar';
- img(row,song.cover);label(add(row,'b'),song.title);
-
-}
