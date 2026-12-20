@@ -5,6 +5,7 @@ const schema = "CREATE TABLE IF NOT EXISTS counts(day TEXT, page TEXT, event TEX
 const headers = {"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store"};
 async function exportStats(env,head,month){
  if(!env.STATS_GITHUB_TOKEN)return new Response(null,{status:503});
+ if(!env.DB || typeof env.DB.prepare!=="function")return new Response("D1 binding missing",{status:500});
  const base='https://api.github.com/repos/nickymofficial/nicky-m-stats';
  const headers={Authorization:'Bearer '+env.STATS_GITHUB_TOKEN,'User-Agent':'Nicky-M-Stats',Accept:'application/vnd.github+json'};
  const repo=await fetch(base,{headers,redirect:'error'});
@@ -18,7 +19,7 @@ async function exportStats(env,head,month){
  for(const m of [month]){
   const rows=await env.DB.prepare("SELECT day,page,event,song,platform,country,hits FROM counts WHERE day BETWEEN ? AND ? ORDER BY day,page,event,song,platform,country").bind(m+'-01',m+'-31').all();
   if(!rows.results.length)continue;
-  const content=btoa(JSON.stringify(rows.results,null,1));
+  const content=btoa(Array.from(new TextEncoder().encode(JSON.stringify(rows.results,null,1)),b=>String.fromCharCode(b)).join(""));
   const url=base+'/contents/reports/'+m+'.json';
   const prev=await fetch(url,{headers,redirect:'error'});
   if(!prev.ok&&prev.status!==404)throw Error('Cannot read previous report');
@@ -42,7 +43,7 @@ export default {
    } catch (err) {
     console.error("Analytics export failed", err);
     const msg=String(err?.message||"");
-    const safe=/^(Stats repository unavailable|Private repository required|Cannot verify repository reference|Cannot read previous report|Export failed [0-9]+)$/.test(msg)?msg:msg.includes("D1")?"D1 database error":"Unexpected export error";
+    const safe=/^(Stats repository unavailable|Private repository required|Cannot verify repository reference|Cannot read previous report|Export failed [0-9]+)$/.test(msg)?msg:msg.includes("D1")?"D1 database error":err instanceof TypeError?"Unexpected TypeError":err instanceof SyntaxError?"Unexpected SyntaxError":"Unexpected export error";
     return new Response(safe,{status:500});
    }
   }
