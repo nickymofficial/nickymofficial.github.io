@@ -3,14 +3,14 @@
 *{box-sizing:border-box}body{margin:auto;width:min(94%,880px);background:transparent;color:#181719;font:16px Arial,sans-serif;padding:5vh 0}header,nav,button,.bar,dialog a{display:flex;align-items:center}header{gap:18px;margin:0 1% 32px}#avatar{width:82px;border-radius:50%}h1,h2,p{margin:0}h1{font-size:44px;letter-spacing:-3px}p,small{color:#686566}p{margin-top:4px;font-size:14px}nav{margin-left:auto}nav a{padding:11px}nav img{filter:brightness(0);width:26px;display:block}button,a{cursor:pointer;color:inherit;text-decoration:none}button{font:inherit;background:none;border:none;text-align:left;padding:0}nav a:hover,dialog a:hover{color:#ba1723;opacity:.82}
 #hero{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:5%;gap:7%;background:#100c14;color:white;border-radius:20px}
 #hero:before{content:'';position:absolute;inset:-30%;background:var(--art) center/cover;filter:blur(50px);opacity:.54;z-index:-1}
-#hero img{width:39%;box-shadow:0 12px 32px #0005;border-radius:5px}
+#hero .art{width:39%;flex:none}#hero .art img{width:100%;box-shadow:0 12px 32px #0005;border-radius:5px}
 em{font: bold 12px monospace;letter-spacing:2px;text-transform:uppercase}strong{display:block;font-size:clamp(24px,6vw,68px);letter-spacing:-.06em;margin:12px 0 25px}i{background:white;color:black;padding:14px 23px;border-radius:40px;font: bold 15px Arial;display:inline-block}h2{font:bold clamp(28px,4vw,36px)/1.1 Arial,sans-serif;letter-spacing:-.045em;margin:40px 0 20px}.bar{border-top:1px solid #d6d3ce;gap:15px;padding:12px 4px}.bar button{gap:16px;flex:1;font-weight:bold;font-size:19px}.bar img{width:60px;border-radius:5px}.bar span{margin-left:auto;font-weight:400;font-size:24px}.bar small{display:block;margin-top:4px;font:13px Arial}.bar .lyrics{font-size:14px;flex:none;text-decoration:underline}
 dialog{width:min(92%,430px);border:0;border-radius:18px;padding:26px;color:inherit;background:#faf9f6}dialog::backdrop{background:#100b10aa;backdrop-filter:blur(6px)}dialog .close{float:right;font-size:26px;padding:0 7px}h3{font-size:26px;margin:8px 0 20px}dialog a{padding:16px 0;border-top:1px solid #ddd;justify-content:space-between}dialog a:after{content:'↗︎'}pre{white-space:pre-wrap;font:16px/1.65 Arial}footer{text-align:center;margin:28px}
 @media(max-width:680px){header{flex-direction:column;gap:8px;text-align:center;margin-bottom:14px}nav{margin:5px auto}nav a{padding:10px clamp(8px,3.5vw,14px)}h1{font-size:36px}#hero{gap:5%;border-radius:14px}em{font-size:10px;letter-spacing:1px}strong{margin:7px 0 14px}i{font-size:13px;padding:10px 14px}.bar button{font-size:16px;gap:10px}.bar img{width:48px}h2{margin:30px 0 16px}}
 dialog{padding:0;width:min(94%,448px);height:min(720px,88dvh);max-height:88dvh;background:#f6f5f2;box-shadow:0 25px 90px #0005}
 .cover{display:flex;align-items:center;gap:17px;padding:24px 48px 24px 22px;position:relative;isolation:isolate;overflow:hidden;color:white;background:#17151b}
 .cover:before{content:'';position:absolute;inset:-35%;background:var(--bg) center/cover;filter:blur(26px);opacity:.43;z-index:-1}
-.cover img{width:29%;border-radius:6px;box-shadow:0 6px 18px #0005}.cover span{font-size:14px;color:#fffd}h3{margin:0 0 6px;letter-spacing:-1px;font-size:clamp(20px,6vw,29px)}
+.cover .zoom{width:29%;flex:none}.cover img{width:100%;border-radius:6px;box-shadow:0 6px 18px #0005}.cover span{font-size:14px;color:#fffd}h3{margin:0 0 6px;letter-spacing:-1px;font-size:clamp(20px,6vw,29px)}
 dialog .close{position:absolute;z-index:2;top:12px;right:12px;background:#13131677;color:white;width:34px;height:34px;border-radius:50%;justify-content:center}
 article{padding:16px;display:grid;gap:6px}dialog a{background:white;padding:12px 14px;justify-content:flex-start;gap:12px;font-weight:bold;font-size:15px;border:1px solid #0000000c;border-radius:12px}dialog a:after{margin-left:auto;color:#666;font-size:18px}dialog a:hover{background:#ebe9e4;color:black;opacity:1}dialog a img,dialog a b{width:25px;text-align:center}dialog a b{color:#cf352e;font-size:20px}pre{margin:4px}body:has(dialog[open]){overflow:hidden}
 
@@ -47,16 +47,26 @@ article.words{display:block;padding:20px clamp(16px,5vw,28px) 32px}
 .words h4:first-child{margin-top:0}
 .words h4:after{content:"";height:1px;background:#dad8d5;flex:1}
 .words p{white-space:pre-wrap;font:clamp(15px,4vw,17px)/1.55 Arial;color:#212124;margin:0 0 18px}
-@media(max-height:500px){.cover{padding:10px 54px 10px 18px}.cover img{width:54px}.switch{margin-top:6px}}
+@media(max-height:500px){.cover{padding:10px 54px 10px 18px}.cover .zoom{width:54px}.switch{margin-top:6px}}
 @media(max-width:740px){
 header{flex-direction:column;gap:8px;text-align:center;margin-bottom:14px}
 nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{width:65px}h1{font-size:32px}
 .bar{padding:11px 19px 11px 11px;gap:15px}.bar img{width:clamp(68px,19vw,92px)}
 }
+#hero{display:flex;align-items:center}
+#hero,.bar{cursor:pointer}
+#hero .details{display:block}
+.bar .zoom,.zoom{cursor:zoom-in;flex:none}
+.zoom img{display:block;aspect-ratio:1}
+#photo{width:min(94vw,88dvh,1000px);max-width:none;max-height:none;height:auto;aspect-ratio:1;overflow:visible;border-radius:6px;background:transparent;cursor:zoom-out}
+#photo::backdrop{background:#09090be6;backdrop-filter:blur(8px)}
+#photo img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+#photo .close{background:#141416cc;width:40px;height:40px;top:8px;right:8px}
 </style>
-<header><img id=avatar alt=""><div><div class=brand><svg aria-hidden="true" viewBox="0 0 1440 640"><path d="M0 640V0H192L640 448V0H800V640H608L160 192V640ZM880 48L1040 208L1248 0H1440V640H1280V192L1040 432L880 272Z"/></svg><h1></h1></div><p></p></div><nav aria-label="Social profiles"></nav></header>
-<main><button id=hero></button><h2>My songs</h2><section></section></main>
- <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><img alt=""><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
+<header><button class=zoom aria-label="Enlarge artist photo"><img id=avatar alt=""></button><div><div class=brand><svg aria-hidden="true" viewBox="0 0 1440 640"><path d="M0 640V0H192L640 448V0H800V640H608L160 192V640ZM880 48L1040 208L1248 0H1440V640H1280V192L1040 432L880 272Z"/></svg><h1></h1></div><p></p></div><nav aria-label="Social profiles"></nav></header>
+<main><div id=hero></div><h2>My songs</h2><section></section></main>
+ <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><button class=zoom aria-label="Enlarge artwork"><img alt=""></button><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
+<dialog id=photo aria-label="Full size image"><button class=close aria-label="Close photo" autofocus></button><img alt=""></dialog>
 <script src="content.js?v=21"></script>
 <script>
 const A=window.ARTIST,q=s=>document.querySelector(s),modal=q('dialog');
@@ -116,12 +126,29 @@ function show(song,lyrics=false){
  if(!modal.open)modal.showModal();box.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal)modal.close()};
+const photo=q('#photo');
+function zoomable(button,title){
+ button.classList.add('zoom');
+ if(title)button.setAttribute('aria-label','Enlarge '+title+' artwork');
+ button.onclick=e=>{
+  e.stopPropagation();
+  const full=q('#photo img');
+  full.src=button.querySelector('img').src;
+  full.alt=title||q('#song').textContent;
+  photo.showModal();
+  if(typeof syncMotion==='function')syncMotion();
+ };
+}
+zoomable(q('header .zoom'),A.name);
+zoomable(q('.cover .zoom'));
+photo.onclick=()=>photo.close();
+photo.onclose=()=>{if(typeof syncMotion==='function')syncMotion()};
 const latest=A.releases[0],hero=q('#hero');
-hero.style.setProperty('--art','url("'+latest.cover+'")');img(hero,latest.cover);
-let info=add(hero,'div');add(info,'em','Latest release');add(info,'strong',latest.title);add(info,'i','Listen now ↗︎');hero.onclick=()=>show(latest);
+hero.style.setProperty('--art','url("'+latest.cover+'")');const art=add(hero,'button');art.className='art';img(art,latest.cover);
+zoomable(art,latest.title);let info=add(hero,'button');info.className='details';add(info,'em','Latest release');add(info,'strong',latest.title);add(info,'i','Listen now ↗︎');hero.onclick=()=>show(latest);
 for(const song of A.releases){
- let row=add(q('section'),'button');row.className='bar';
- img(row,song.cover);add(row,'b',song.title);
+ let row=add(q('section'),'div');row.className='bar';
+ const thumb=add(row,'button');img(thumb,song.cover);zoomable(thumb,song.title);const titleBtn=add(row,'button');add(titleBtn,'b',song.title);
  row.onclick=()=>show(song)
 }
 </script>
@@ -166,3 +193,4 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
  }
 }
 </script></html>
+
