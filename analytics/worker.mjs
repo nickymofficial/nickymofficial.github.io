@@ -41,7 +41,9 @@ export default {
     return await exportStats(env,head,month);
    } catch (err) {
     console.error("Analytics export failed", err);
-    return new Response("Analytics export failed",{status:500});
+    const msg=String(err?.message||"");
+    const safe=/^(Stats repository unavailable|Private repository required|Cannot verify repository reference|Cannot read previous report|Export failed [0-9]+)$/.test(msg)?msg:msg.includes("D1")?"D1 database error":"Unexpected export error";
+    return new Response(safe,{status:500});
    }
   }
   if(path==="/" && req.method==="GET"){
