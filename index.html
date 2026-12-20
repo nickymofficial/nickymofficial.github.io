@@ -19,6 +19,26 @@ dialog button:before,dialog button:after{content:"";grid-area:1/1;width:16px;hei
 dialog button:after{transform:rotate(-45deg)}
 #hero i{transition:background .15s}
 #hero i:hover,#hero:focus-visible i{background:#e8e7e5}
+
+section{display:grid;gap:16px}
+.bar{position:relative;background:white;border:1px solid #1817190e;border-radius:19px;padding:15px 24px 15px 15px;box-shadow:0 3px 3px #24170d08,0 9px 22px -12px #2a150d40;gap:24px}
+.bar img{width:104px;border-radius:10px;box-shadow:0 4px 10px #0003}
+.bar h3{font-size:26px;letter-spacing:-.04em;margin:0 auto 0 0}
+.actions{display:flex;gap:9px}
+.actions button,.actions .lyrics{font:bold 14px Arial;text-decoration:none;padding:0 18px;height:42px;border-radius:30px;background:#f3f2ef;flex:none;gap:8px}
+.actions button:first-child{background:#1b191b;color:white}
+.actions button:first-child:before{content:'';border:5px solid transparent;border-left:8px solid white;border-right:none}
+.actions button:first-child:after{content:'';position:absolute;inset:0;border-radius:19px}
+.actions .lyrics{position:relative}
+.actions .lyrics:before{content:'';width:13px;height:2px;background:currentColor;box-shadow:0 -4px,0 4px}
+article pre{padding:0 6px}
+@media(max-width:720px){
+.bar{padding:11px;display:grid;grid-template-columns:clamp(72px,23vw,104px) 1fr;gap:8px 14px}
+.bar img{width:100%;grid-row:1/3}
+.bar h3{align-self:end;font-size:clamp(17px,5.3vw,24px)}
+.actions{align-self:start;gap:6px}
+.actions button,.actions .lyrics{padding:0 clamp(8px,3vw,17px);height:38px;font-size:13px;gap:6px}
+}
 </style>
 <header><img id=avatar alt=""><div><h1></h1><p></p></div><nav aria-label="Social profiles"></nav></header>
 <main><button id=hero></button><h2>My songs</h2><section></section></main>
@@ -34,10 +54,10 @@ q('h1').textContent=A.name;q('p').textContent=A.bio;q('#avatar').src=A.avatar;
 for(const key of ['instagram','soundcloud','tiktok','spotify','youtube'])img(link(q('nav'),'',A.socials[key]),'assets/'+key+'.svg',names[key]);
 
 function show(song,lyrics=false){
- q('h3').textContent=song.title+(lyrics?' · Lyrics':'');
+ q('dialog h3').textContent=song.title+(lyrics?' · Lyrics':'');
  q('.cover img').src=song.cover;q('.cover').style.setProperty('--bg','url("'+song.cover+'")');
  let box=q('article');box.replaceChildren();
- if(lyrics)add(box,'pre',song.lyrics);
+ if(lyrics){add(box,'small','Placeholder lyrics');add(box,'pre',song.lyrics)}
  else for(const [key,url] of Object.entries(song.links)){
  let a=link(box,'',url),icon=key==='amazonStore'?'amazonmusic':key.toLowerCase();
  if(['anghami','yandexMusic'].includes(key))add(a,'b',key==='anghami'?'A':'Я');
@@ -52,7 +72,15 @@ hero.style.setProperty('--art','url("'+latest.cover+'")');img(hero,latest.cover)
 let info=add(hero,'div');add(info,'em','Latest release');add(info,'strong',latest.title);add(info,'i','Listen now ↗︎');hero.onclick=()=>show(latest);
 for(const song of A.releases){
  let row=add(q('section'),'div');row.className='bar';
- let btn=add(row,'button');img(btn,song.cover);let title=add(btn,'div',song.title);add(btn,'span','↗︎');btn.onclick=()=>show(song);
- if(song.lyrics?.trim()){let l=add(row,'button','Lyrics');l.className='lyrics';l.onclick=()=>show(song,true)}
+ img(row,song.cover);add(row,'h3',song.title);
+ let actions=add(row,'div');actions.className='actions';
+ function action(label,lyrics){
+   let btn=add(actions,'button',label);
+   btn.setAttribute('aria-label',label+' · '+song.title);
+   if(lyrics)btn.className='lyrics';
+   btn.onclick=()=>show(song,lyrics)
+ }
+ action('Listen',false);
+ if(song.lyrics?.trim())action('Lyrics',true);
 }
 </script></html>

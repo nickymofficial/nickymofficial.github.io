@@ -13,7 +13,7 @@ window.ARTIST = {
     {
       "id": "dispersion",
       "title": "Dispersion",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/dispersion.jpeg",
       "links": {
         "appleMusic": "https://geo.music.apple.com/ua/album/_/6788367226?i=6788367230&mt=1&app=music&ls=1",
@@ -32,7 +32,7 @@ window.ARTIST = {
     {
       "id": "toxic",
       "title": "Toxic",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/toxic.webp",
       "links": {
         "appleMusic": "https://geo.music.apple.com/ua/album/_/1837217489?mt=1&app=music&ls=1",
@@ -48,7 +48,7 @@ window.ARTIST = {
     {
       "id": "we-re-back-again",
       "title": "We're Back Again",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/we-re-back-again.webp",
       "links": {
         "appleMusic": "https://geo.music.apple.com/ua/album/_/1814111288?i=1814111291&mt=1&app=music&ls=1",
@@ -67,7 +67,7 @@ window.ARTIST = {
     {
       "id": "disaster",
       "title": "Disaster",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/disaster.jpeg",
       "links": {
         "appleMusic": "https://geo.music.apple.com/ua/album/_/1787147230?i=1787147232&mt=1&app=music&ls=1",
@@ -87,7 +87,7 @@ window.ARTIST = {
     {
       "id": "traitors",
       "title": "Traitors",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/traitors.jpg",
       "links": {
         "appleMusic": "https://geo.music.apple.com/ua/album/_/1687571279?i=1687571287&mt=1&app=music&ls=1",
@@ -101,7 +101,7 @@ window.ARTIST = {
     {
       "id": "restart",
       "title": "Restart",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/restart.jpg",
       "links": {
         "appleMusic": "https://itunes.apple.com/album/id/1683180085",
@@ -114,7 +114,7 @@ window.ARTIST = {
     {
       "id": "get-out",
       "title": "Get Out",
-      "lyrics": "",
+      "lyrics": "Lorem ipsum dolor sit amet,\nConsectetur adipiscing elit.\nSed do eiusmod tempor incididunt\nUt labore et dolore magna aliqua.\n\nUt enim ad minim veniam,\nQuis nostrud exercitation ullamco\nLaboris nisi ut aliquip ex ea\nCommodo consequat.\n\nLorem ipsum dolor sit amet,\nConsectetur adipiscing elit.",
       "cover": "assets/get-out.jpg",
       "links": {
         "soundcloud": "https://soundcloud.com/nick_bzhik/get-out"
