@@ -1,6 +1,6 @@
 const origin = "https://nickymofficial.github.io";
 const songs = new Set(["dispersion","toxic","we-re-back-again","disaster","traitors","restart","get-out","lost-generations"]);
-const platforms = new Set(["instagram","tiktok","spotify","youtube","youtubeMusic","soundcloud","appleMusic","amazonMusic","amazonStore","deezer","tidal","pandora","itunes","anghami","yandexMusic"]);
+const platforms = new Set(["instagram","tiktok","spotify","youtube","youtubeMusic","soundcloud","appleMusic","amazonMusic","amazonStore","deezer","tidal","pandora","itunes","anghami"]);
 const schema = "CREATE TABLE IF NOT EXISTS counts(day TEXT, page TEXT, event TEXT, song TEXT, platform TEXT, country TEXT, hits INTEGER NOT NULL, PRIMARY KEY(day,page,event,song,platform,country)) WITHOUT ROWID";
 const headers = {"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store"};
 async function exportStats(env,head,month){

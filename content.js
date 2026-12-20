@@ -95,8 +95,7 @@ window.ARTIST = {
         "youtubeMusic": "https://music.youtube.com/watch?v=xaZx992kUOg",
         "soundcloud": "https://soundcloud.com/nick_bzhik/traitors",
         "deezer": "https://www.deezer.com/track/2281112057",
-        "spotify": "https://open.spotify.com/track/1udC02Jkl3pdYu1kBp17ya?si=09fce5fb068b47d4",
-        "yandexMusic": "https://music.yandex.ru/track/113608257"
+        "spotify": "https://open.spotify.com/track/1udC02Jkl3pdYu1kBp17ya?si=09fce5fb068b47d4"
       }
     },
     {

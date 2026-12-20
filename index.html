@@ -22,6 +22,10 @@ section{display:grid;gap:16px}
 .bar img{width:104px;border-radius:10px;box-shadow:0 4px 10px #0003}
 .bar h3{font-size:26px;letter-spacing:-.04em;margin:0 auto 0 0}
  .bar{width:100%}
+@media (min-width: 741px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference){
+ section .bar{transition:transform 180ms ease-out}
+ section .bar:hover{transform:translateY(-3px)}
+}
 .bar b{font-size:clamp(18px,4.6vw,26px);letter-spacing:-.04em}
 .bar:after{content:'';margin-left:auto;flex:none;width:10px;height:10px;border:solid #164650;border-width:2px 2px 0 0;transform:rotate(45deg)}
 .brand{display:flex;align-items:center;gap:14px}
@@ -53,10 +57,10 @@ nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{widt
 <header><img id=avatar alt=""><div><div class=brand><svg aria-hidden="true" viewBox="0 0 1440 640"><path d="M0 640V0H192L640 448V0H800V640H608L160 192V640ZM880 48L1040 208L1248 0H1440V640H1280V192L1040 432L880 272Z"/></svg><h1></h1></div><p></p></div><nav aria-label="Social profiles"></nav></header>
 <main><button id=hero></button><h2>My songs</h2><section></section></main>
  <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><img alt=""><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
-<script src="content.js?v=ytm1"></script>
+<script src="content.js?v=21"></script>
 <script>
 const A=window.ARTIST,q=s=>document.querySelector(s),modal=q('dialog');
-const names={tidal:'TIDAL',pandora:'Pandora',amazonStore:'Amazon Store',itunes:'iTunes Store',yandexMusic:'Yandex Music',anghami:'Anghami',spotify:'Spotify',appleMusic:'Apple Music',youtube:'YouTube',youtubeMusic:'YouTube Music',soundcloud:'SoundCloud',amazonMusic:'Amazon Music',deezer:'Deezer',instagram:'Instagram',tiktok:'TikTok'};
+const names={tidal:'TIDAL',pandora:'Pandora',amazonStore:'Amazon Store',itunes:'iTunes Store',anghami:'Anghami',spotify:'Spotify',appleMusic:'Apple Music',youtube:'YouTube',youtubeMusic:'YouTube Music',soundcloud:'SoundCloud',amazonMusic:'Amazon Music',deezer:'Deezer',instagram:'Instagram',tiktok:'TikTok'};
 function add(parent,tag,text=''){let node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
 function link(parent,title,url){let a=add(parent,'a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
 function img(parent,path,alt=''){let el=add(parent,'img');el.src=path;el.alt=alt}
@@ -105,7 +109,7 @@ function show(song,lyrics=false){
  else for(const [key,url] of Object.entries(song.links)){
  let a=link(box,'',url),icon=key==='amazonStore'?'amazonmusic':key.toLowerCase();
  a.dataset.song=song.id;a.dataset.platform=key;
- if(['anghami','yandexMusic'].includes(key))add(a,'b',key==='anghami'?'A':'Я');
+ if(key==='anghami')add(a,'b','A');
  else img(a,'assets/'+icon+'.svg');
  add(a,'span',names[key]||key)
  }
