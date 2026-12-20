@@ -3,18 +3,21 @@ const songs = new Set(["dispersion","toxic","we-re-back-again","disaster","trait
 const platforms = new Set(["instagram","tiktok","spotify","youtube","youtubeMusic","soundcloud","appleMusic","amazonMusic","amazonStore","deezer","tidal","pandora","itunes","anghami","yandexMusic"]);
 const schema = "CREATE TABLE IF NOT EXISTS counts(day TEXT, page TEXT, event TEXT, song TEXT, platform TEXT, country TEXT, hits INTEGER NOT NULL, PRIMARY KEY(day,page,event,song,platform,country)) WITHOUT ROWID";
 const headers = {"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store"};
-async function exportStats(env){
- if(!env.STATS_GITHUB_TOKEN)return;
+async function exportStats(env,head,month){
+ if(!env.STATS_GITHUB_TOKEN)return new Response(null,{status:503});
  const base='https://api.github.com/repos/nickymofficial/nicky-m-stats';
  const headers={Authorization:'Bearer '+env.STATS_GITHUB_TOKEN,'User-Agent':'Nicky-M-Stats',Accept:'application/vnd.github+json'};
  const repo=await fetch(base,{headers,redirect:'error'});
  if(!repo.ok)throw Error('Stats repository unavailable');
  const meta=await repo.json();
  if(meta.private!==true||String(meta.id)!=='1504662233')throw Error('Private repository required');
+ const ref=await fetch(base+'/git/ref/heads/main',{headers,redirect:'error'});
+ if(!ref.ok)throw Error('Cannot verify repository reference');
+ if((await ref.json()).object.sha!==head)return new Response(null,{status:403});
  await env.DB.prepare(schema).run();
- const months=await env.DB.prepare("SELECT DISTINCT substr(day,1,7) AS m FROM counts ORDER BY m DESC LIMIT 2").all();
- for(const {m} of months.results){
+ for(const m of [month]){
   const rows=await env.DB.prepare("SELECT day,page,event,song,platform,country,hits FROM counts WHERE day BETWEEN ? AND ? ORDER BY day,page,event,song,platform,country").bind(m+'-01',m+'-31').all();
+  if(!rows.results.length)continue;
   const content=btoa(JSON.stringify(rows.results,null,1));
   const url=base+'/contents/reports/'+m+'.json';
   const prev=await fetch(url,{headers,redirect:'error'});
@@ -24,11 +27,18 @@ async function exportStats(env){
   const write=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},redirect:'error',body:JSON.stringify({message:'Update music analytics '+m,content,sha:old.sha})});
   if(!write.ok)throw Error('Export failed '+write.status);
  }
+ return new Response(null,{status:204});
 }
 export default {
- async scheduled(event,env){await exportStats(env)},
+
  async fetch(req,env){
   const path=new URL(req.url).pathname;
+  if(path==="/refresh" && req.method==="POST"){
+   if(Number(req.headers.get("Content-Length")??Infinity)>128)return new Response(null,{status:400});
+   const {head,month}=await req.json().catch(()=>null)||{};
+   if(typeof head!=="string"||!/^[a-f0-9]{40}$/.test(head)||typeof month!=="string"||!/^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(month))return new Response(null,{status:400});
+   return exportStats(env,head,month);
+  }
   if(path==="/" && req.method==="GET"){
    await env.DB.prepare("SELECT 1").first();
    return Response.json({status:"ok"},{headers});
