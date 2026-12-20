@@ -2,6 +2,7 @@ window.ARTIST.releases.unshift({
  id:'lost-generations',
  title:'Lost Generations',
  cover:'lg/cover.webp',
+ fullCover:'assets/full/lost-generations.webp',
  links:{},
  lyrics:`Verse 1
 Somebody takes you on board

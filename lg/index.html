@@ -84,7 +84,7 @@ nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{widt
 <main><button id=hero></button><h2>My songs</h2><section></section></main>
  <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><button class=zoom aria-label="Enlarge artwork"><img alt=""></button><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
 <dialog id=photo aria-label="Full size image"><button class=close aria-label="Close photo" autofocus></button><img alt=""></dialog>
-<script src="content.js?v=26"></script><script src="lg/release.js?v=3"></script>
+<script src="content.js?v=27"></script><script src="lg/release.js?v=4"></script>
 <script>
 const A=window.ARTIST,q=s=>document.querySelector(s),modal=q('dialog');
 const names={shazam:'Shazam',tidal:'TIDAL',pandora:'Pandora',amazonStore:'Amazon Store',itunes:'iTunes Store',anghami:'Anghami',spotify:'Spotify',appleMusic:'Apple Music',youtube:'YouTube',youtubeMusic:'YouTube Music',soundcloud:'SoundCloud',amazonMusic:'Amazon Music',deezer:'Deezer',instagram:'Instagram',tiktok:'TikTok'};
@@ -125,6 +125,7 @@ function show(song,lyrics=false){
  q('#listen').setAttribute('aria-pressed',!lyrics);
  q('#lyrics').onclick=()=>show(song,true);
  q('#listen').onclick=()=>show(song,false);
+ q('.cover img').dataset.full=song.fullCover||'';
  q('.cover img').src=song.cover;q('.cover').style.setProperty('--bg','url("'+song.cover+'")');
  let box=q('article');box.replaceChildren();
  box.classList.toggle('words',lyrics);
@@ -152,7 +153,10 @@ function zoomable(button,title){
  button.onclick=e=>{
   e.stopPropagation();
   const full=q('#photo img');
-  full.src=button.querySelector('img').src;
+  const thumb=button.querySelector('img');
+  full.removeAttribute('src');
+  full.onerror=()=>{full.onerror=null;full.src=thumb.src};
+  full.src=thumb.dataset.full||thumb.src;
   full.alt=title||q('#song').textContent;
   photo.showModal();
   if(typeof syncMotion==='function')syncMotion();
