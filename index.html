@@ -1,0 +1,58 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Nicky M — Music</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(94%,880px);background:#f7f6f2;color:#181719;font:16px Arial,sans-serif;padding:5vh 0}header,nav,button,.bar,dialog a{display:flex;align-items:center}header{gap:18px;margin:0 1% 32px}#avatar{width:82px;border-radius:50%}h1,h2,p{margin:0}h1{font-size:44px;letter-spacing:-3px}p,small{color:#686566}p{margin-top:4px;font-size:14px}nav{margin-left:auto}nav a{padding:11px}nav img{filter:brightness(0);width:26px;display:block}button,a{cursor:pointer;color:inherit;text-decoration:none}button{font:inherit;background:none;border:none;text-align:left;padding:0}button:not(#hero):hover,nav a:hover,dialog a:hover{color:#ba1723;opacity:.82}
+#hero{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:5%;gap:7%;background:#100c14;color:white;border-radius:20px}
+#hero:before{content:'';position:absolute;inset:-30%;background:var(--art) center/cover;filter:blur(50px);opacity:.54;z-index:-1}
+#hero img{width:39%;box-shadow:0 12px 32px #0005;border-radius:5px}
+em,h2{font: bold 12px monospace;letter-spacing:2px;text-transform:uppercase}strong{display:block;font-size:clamp(24px,6vw,68px);letter-spacing:-.06em;margin:12px 0 25px}i{background:white;color:black;padding:14px 23px;border-radius:40px;font: bold 15px Arial;display:inline-block}h2{margin:36px 0 14px}.bar{border-top:1px solid #d6d3ce;gap:15px;padding:12px 4px}.bar button{gap:16px;flex:1;font-weight:bold;font-size:19px}.bar img{width:60px;border-radius:5px}.bar span{margin-left:auto;font-weight:400;font-size:24px}.bar small{display:block;margin-top:4px;font:13px Arial}.bar .lyrics{font-size:14px;flex:none;text-decoration:underline}
+dialog{width:min(92%,430px);border:0;border-radius:18px;padding:26px;color:inherit;background:#faf9f6}dialog::backdrop{background:#100b10aa;backdrop-filter:blur(6px)}dialog button{float:right;font-size:26px;padding:0 7px}h3{font-size:26px;margin:8px 0 20px}dialog a{padding:16px 0;border-top:1px solid #ddd;justify-content:space-between}dialog a:after{content:'↗︎'}pre{white-space:pre-wrap;font:16px/1.65 Arial}footer{text-align:center;margin:28px}
+@media(max-width:680px){header{flex-direction:column;gap:8px;text-align:center;margin-bottom:14px}nav{margin:5px auto}nav a{padding:10px 14px}h1{font-size:36px}#hero{gap:5%;border-radius:14px}em{font-size:10px;letter-spacing:1px}strong{margin:7px 0 14px}i{font-size:13px;padding:10px 14px}.bar button{font-size:16px;gap:10px}.bar img{width:48px}h2{margin-top:26px}}
+dialog{padding:0;width:min(94%,448px);max-height:88dvh;background:#f6f5f2;box-shadow:0 25px 90px #0005}
+.cover{display:flex;align-items:center;gap:17px;padding:24px 48px 24px 22px;position:relative;isolation:isolate;overflow:hidden;color:white;background:#17151b}
+.cover:before{content:'';position:absolute;inset:-35%;background:var(--bg) center/cover;filter:blur(26px);opacity:.43;z-index:-1}
+.cover img{width:29%;border-radius:6px;box-shadow:0 6px 18px #0005}.cover span{font-size:14px;color:#fffd}h3{margin:0 0 6px;letter-spacing:-1px;font-size:clamp(20px,6vw,29px)}
+dialog button{position:absolute;z-index:2;top:12px;right:12px;background:#13131677;color:white;width:34px;height:34px;border-radius:50%;justify-content:center}
+article{padding:16px;display:grid;gap:6px}dialog a{background:white;padding:12px 14px;justify-content:flex-start;gap:12px;font-weight:bold;font-size:15px;border:1px solid #0000000c;border-radius:12px}dialog a:after{margin-left:auto;color:#666;font-size:18px}dialog a:hover{background:#ebe9e4;color:black;opacity:1}dialog a img,dialog a b{width:25px;text-align:center}dialog a b{color:#cf352e;font-size:20px}pre{margin:4px}body:has(dialog[open]){overflow:hidden}
+
+dialog button{padding:0;display:grid;place-items:center}
+dialog button:before,dialog button:after{content:"";grid-area:1/1;width:16px;height:2px;background:currentColor;border-radius:2px;transform:rotate(45deg)}
+dialog button:after{transform:rotate(-45deg)}
+#hero i{transition:background .15s}
+#hero i:hover,#hero:focus-visible i{background:#e8e7e5}
+</style>
+<header><img id=avatar alt=""><div><h1></h1><p></p></div><nav aria-label="Social profiles"></nav></header>
+<main><button id=hero></button><h2>My songs</h2><section></section></main>
+<dialog><button aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><img alt=""><div><h3></h3><span>Nicky M</span></div></div><article></article></dialog>
+<script src="content.js"></script>
+<script>
+const A=window.ARTIST,q=s=>document.querySelector(s),modal=q('dialog');
+const names={tidal:'TIDAL',pandora:'Pandora',amazonStore:'Amazon Store',itunes:'iTunes Store',yandexMusic:'Yandex Music',anghami:'Anghami',spotify:'Spotify',appleMusic:'Apple Music',youtube:'YouTube',youtubeMusic:'YouTube Music',soundcloud:'SoundCloud',amazonMusic:'Amazon Music',deezer:'Deezer',instagram:'Instagram',tiktok:'TikTok'};
+function add(parent,tag,text=''){let node=document.createElement(tag);node.textContent=text;parent.append(node);return node}
+function link(parent,title,url){let a=add(parent,'a',title);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function img(parent,path,alt=''){let el=add(parent,'img');el.src=path;el.alt=alt}
+q('h1').textContent=A.name;q('p').textContent=A.bio;q('#avatar').src=A.avatar;
+for(const key of ['instagram','soundcloud','tiktok','spotify','youtube'])img(link(q('nav'),'',A.socials[key]),'assets/'+key+'.svg',names[key]);
+
+function show(song,lyrics=false){
+ q('h3').textContent=song.title+(lyrics?' · Lyrics':'');
+ q('.cover img').src=song.cover;q('.cover').style.setProperty('--bg','url("'+song.cover+'")');
+ let box=q('article');box.replaceChildren();
+ if(lyrics)add(box,'pre',song.lyrics);
+ else for(const [key,url] of Object.entries(song.links)){
+ let a=link(box,'',url),icon=key==='amazonStore'?'amazonmusic':key.toLowerCase();
+ if(['anghami','yandexMusic'].includes(key))add(a,'b',key==='anghami'?'A':'Я');
+ else img(a,'assets/'+icon+'.svg');
+ add(a,'span',names[key]||key)
+ }
+ modal.showModal();modal.scrollTop=0
+}
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const latest=A.releases[0],hero=q('#hero');
+hero.style.setProperty('--art','url("'+latest.cover+'")');img(hero,latest.cover);
+let info=add(hero,'div');add(info,'em','Latest release');add(info,'strong',latest.title);add(info,'i','Listen now ↗︎');hero.onclick=()=>show(latest);
+for(const song of A.releases){
+ let row=add(q('section'),'div');row.className='bar';
+ let btn=add(row,'button');img(btn,song.cover);let title=add(btn,'div',song.title);add(btn,'span','↗︎');btn.onclick=()=>show(song);
+ if(song.lyrics?.trim()){let l=add(row,'button','Lyrics');l.className='lyrics';l.onclick=()=>show(song,true)}
+}
+</script></html>
