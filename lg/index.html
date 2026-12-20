@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><base href="/"><meta name="robots" content="noindex,nofollow"><title>Lost GenerationS — Nicky M</title><link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><base href="/"><meta name="robots" content="noindex,nofollow"><title>Lost Generations — Nicky M</title><link rel="icon" type="image/svg+xml" href="favicon.svg?v=7">
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(94%,880px);background:transparent;color:#181719;font:16px Arial,sans-serif;padding:5vh 0}header,nav,button,.bar,dialog a{display:flex;align-items:center}header{gap:18px;margin:0 1% 32px}#avatar{width:82px;border-radius:50%}h1,h2,p{margin:0}h1{font-size:44px;letter-spacing:-3px}p,small{color:#686566}p{margin-top:4px;font-size:14px}nav{margin-left:auto}nav a{padding:11px}nav img{filter:brightness(0);width:26px;display:block}button,a{cursor:pointer;color:inherit;text-decoration:none}button{font:inherit;background:none;border:none;text-align:left;padding:0}nav a:hover,dialog a:hover{color:#ba1723;opacity:.82}
 #hero{position:relative;isolation:isolate;overflow:hidden;width:100%;padding:5%;gap:7%;background:#100c14;color:white;border-radius:20px}
@@ -53,7 +53,7 @@ nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{widt
 <header><img id=avatar alt=""><div><div class=brand><svg aria-hidden="true" viewBox="0 0 1440 640"><path d="M0 640V0H192L640 448V0H800V640H608L160 192V640ZM880 48L1040 208L1248 0H1440V640H1280V192L1040 432L880 272Z"/></svg><h1></h1></div><p></p></div><nav aria-label="Social profiles"></nav></header>
 <main><button id=hero></button><h2>My songs</h2><section></section></main>
  <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><img alt=""><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
-<script src="content.js?v=ytm1"></script><script src="lg/release.js"></script>
+<script src="content.js?v=ytm1"></script><script src="lg/release.js?v=2"></script>
 <script>
 const A=window.ARTIST,q=s=>document.querySelector(s),modal=q('dialog');
 const names={tidal:'TIDAL',pandora:'Pandora',amazonStore:'Amazon Store',itunes:'iTunes Store',yandexMusic:'Yandex Music',anghami:'Anghami',spotify:'Spotify',appleMusic:'Apple Music',youtube:'YouTube',youtubeMusic:'YouTube Music',soundcloud:'SoundCloud',amazonMusic:'Amazon Music',deezer:'Deezer',instagram:'Instagram',tiktok:'TikTok'};
@@ -88,14 +88,29 @@ function show(song,lyrics=false){
  else img(a,'assets/'+icon+'.svg');
  add(a,'span',names[key]||key)
  }
- if(!modal.open)modal.showModal();box.scrollTop=0
+ if(!modal.open)modal.showModal();syncMotion();box.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 const latest=A.releases[0],hero=q('#hero');
-hero.style.setProperty('--art','url("'+latest.cover+'")');img(hero,latest.cover);
+hero.style.setProperty('--art','url("'+latest.cover+'")');const art=add(hero,'span');art.className='art';img(art,latest.cover);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const video=add(art,'video');
+video.muted=true;video.loop=true;video.playsInline=true;
+video.setAttribute('aria-hidden','true');
+video.onplaying=()=>video.classList.add('playing');
+video.onpause=video.onerror=()=>video.classList.remove('playing');
+function syncMotion(){
+ if(motion.matches||document.hidden||modal.open){video.pause();return}
+ if(!video.hasAttribute('src'))video.src=video.canPlayType('video/mp4; codecs="avc1.64001F"')?'lg/loop.mp4':'lg/loop.webm';
+ video.play().catch(()=>{});
+}
+motion.addEventListener('change',syncMotion);
+document.addEventListener('visibilitychange',syncMotion);
+modal.addEventListener('close',syncMotion);
+syncMotion();
 function label(node,title){
  node.textContent=title;
- if(title===latest.title){node.textContent=title.slice(0,-1);add(node,'span','S').className='accent'}
+ if(title===latest.title){node.textContent=title.slice(0,-1);add(node,'span','s').className='accent'}
 }
 const live=Object.keys(latest.links).length>0;
 let info=add(hero,'div');
@@ -119,9 +134,11 @@ background:linear-gradient(155deg,#ffffffdb,#f8f5efcb 52%,#cdd4db99),url(lg/wint
 #hero strong{font-size:clamp(23px,6.15vw,57px);line-height:1.02;max-width:11em}
 .bar .accent{font:inherit;margin:0}.accent{color:#bd1017}
 #hero .accent,.cover .accent{color:#ff5157;font:inherit}
-#hero:after{position:absolute;content:'';inset:0;pointer-events:none;background:radial-gradient(circle,#fffc 1px,transparent 1.5px) 0 0/91px 83px,radial-gradient(circle,#fff9 1.2px,transparent 1.8px) 0 0/123px 113px;animation:drift 12s linear infinite;opacity:.6}
-@keyframes drift{to{background-position:91px 166px,-123px 339px}}
-@media(prefers-reduced-motion:reduce){#hero:after{animation:none}}
+#hero .art{position:relative;width:39%;flex:none}
+#hero .art img{width:100%;display:block}
+.art video{position:absolute;inset:0;width:100%;height:100%;border-radius:5px;pointer-events:none;opacity:0}
+.art video.playing{opacity:1}
+@media(max-width:680px){#hero .art{width:40%}}
 @media(max-width:680px){#hero strong{font-size:6vw;margin:8px 0 14px}#hero em{font-size:clamp(9px,2.45vw,12px);letter-spacing:.04em}#hero img{width:40%}#hero{padding:4%;gap:5%}}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 #snow span{position:absolute;top:-40px;filter:drop-shadow(0 0 1px #65779abd);animation:fall linear infinite}

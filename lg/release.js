@@ -1,6 +1,6 @@
 window.ARTIST.releases.unshift({
  id:'lost-generations',
- title:'Lost GenerationS',
+ title:'Lost Generations',
  cover:'lg/cover.webp',
  links:{},
  lyrics:`Verse 1
