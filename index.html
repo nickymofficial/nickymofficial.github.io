@@ -97,4 +97,34 @@ for(const song of A.releases){
  img(row,song.cover);add(row,'b',song.title);
  row.onclick=()=>show(song)
 }
+</script>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+#snow span{position:absolute;top:-8px;background:white;border-radius:50%;box-shadow:0 0 2px 1px #7996b142;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translate(0,0)}
+  32%{transform:translate(var(--drift),33vh)}
+  68%{transform:translate(-7px,69vh)}
+  100%{transform:translate(var(--drift),calc(100vh + 18px))}
+}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+</style>
+<div id="snow" aria-hidden="true"></div>
+<script>
+{
+ const snow=document.getElementById('snow');
+ const count=Math.max(18,Math.min(55,Math.round(innerWidth*innerHeight/18500)));
+ for(let i=0;i<count;i++){
+   const flake=document.createElement('span');
+   const depth=Math.random(),duration=35-18*depth;
+   flake.style.cssText=`
+     left:${(i+Math.random())*100/count}%;
+     width:${2+depth*3}px;aspect-ratio:1;
+     opacity:${.35+depth*.47};
+     --drift:${9+Math.random()*24}px;
+     animation-duration:${duration}s;
+     animation-delay:-${Math.random()*duration}s;`;
+   snow.append(flake);
+ }
+}
 </script></html>
