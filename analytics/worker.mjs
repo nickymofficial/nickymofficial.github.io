@@ -12,13 +12,13 @@ async function exportStats(env,head,month){
  const headers={Authorization:'Bearer '+env.STATS_GITHUB_TOKEN,'User-Agent':'Nicky-M-Stats',Accept:'application/vnd.github+json'};
  stage='repository fetch';
  const repo=await fetch(base,{headers,redirect:'manual'});
- if(!repo.ok)throw Error('Stats repository unavailable');
+ if(!repo.ok){stage+=' HTTP '+repo.status;throw Error('Stats repository unavailable');}
  stage='repository metadata';
  const meta=await repo.json();
  if(meta.private!==true||String(meta.id)!=='1504662233')throw Error('Private repository required');
  stage='reference fetch';
  const ref=await fetch(base+'/git/ref/heads/main',{headers,redirect:'manual'});
- if(!ref.ok)throw Error('Cannot verify repository reference');
+ if(!ref.ok){stage+=' HTTP '+ref.status;throw Error('Cannot verify repository reference');}
  stage='reference validation';
  if((await ref.json()).object.sha!==head)return new Response(null,{status:403});
  stage='database schema';
@@ -31,13 +31,13 @@ async function exportStats(env,head,month){
   const url=base+'/contents/reports/'+m+'.json';
   stage='previous report fetch';
   const prev=await fetch(url,{headers,redirect:'manual'});
-  if(!prev.ok&&prev.status!==404)throw Error('Cannot read previous report');
+  if(!prev.ok&&prev.status!==404){stage+=' HTTP '+prev.status;throw Error('Cannot read previous report');}
   stage='previous report parsing';
   const old=prev.ok?await prev.json():{};
   if(old.content?.replace(/\s/g,'')===content)continue;
   stage='report write';
   const write=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},redirect:'manual',body:JSON.stringify({message:'Update music analytics '+m,content,sha:old.sha})});
-  if(!write.ok)throw Error('Export failed '+write.status);
+  if(!write.ok){stage+=' HTTP '+write.status;throw Error('Export failed '+write.status);}
  }
  return new Response(null,{status:204});
  } catch(err) { console.error('Export stage',stage,err); return new Response('Export failed at '+stage+' ('+(err instanceof TypeError?'TypeError':err instanceof SyntaxError?'SyntaxError':'Error')+')',{status:500}); }
