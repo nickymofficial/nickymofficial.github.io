@@ -7,6 +7,7 @@ window.ARTIST = {
     "tiktok": "https://tiktok.com/@nick_bzhik",
     "spotify": "https://open.spotify.com/artist/3GutIaneFOqpiIXpeZ58wL",
     "youtube": "https://www.youtube.com/@nick_bzhik",
+    "youtubeMusic": "https://music.youtube.com/channel/UCU-XYQGc9rJwsucSmpAO3nw",
     "soundcloud": "https://soundcloud.com/nick_bzhik"
   },
   "releases": [
