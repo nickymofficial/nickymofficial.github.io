@@ -25,7 +25,7 @@ So I guess we’re all
 
 Chorus
 Lost
-GenerationS
+Generations
 Millions of losers
 Full of frustrations
 
