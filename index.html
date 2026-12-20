@@ -34,7 +34,16 @@ header p{margin-top:10px}
 .switch button{flex:1;justify-content:center;border-radius:9px;font:bold 15px Arial;height:42px;color:#494849}
 .switch [aria-pressed=true]{background:#242426;color:white}
 .switch [aria-pressed=false]:hover{background:#ffffff85}
-article pre{padding:0 6px}
+dialog[open]{display:flex;flex-direction:column;overflow:hidden}
+.cover,.switch{flex:none}
+.switch[hidden]{display:none}
+article{overflow:auto;overscroll-behavior:contain;align-content:start}
+article.words{display:block;padding:20px clamp(16px,5vw,28px) 32px}
+.words h4{display:flex;align-items:center;gap:12px;font:bold 12px Arial;letter-spacing:1.6px;text-transform:uppercase;color:#626064;margin:28px 0 10px}
+.words h4:first-child{margin-top:0}
+.words h4:after{content:"";height:1px;background:#dad8d5;flex:1}
+.words p{white-space:pre-wrap;font:clamp(15px,4vw,17px)/1.55 Arial;color:#212124;margin:0 0 18px}
+@media(max-height:500px){.cover{padding:10px 54px 10px 18px}.cover img{width:54px}.switch{margin-top:6px}}
 @media(max-width:740px){
 header{flex-direction:column;gap:8px;text-align:center;margin-bottom:14px}
 nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{width:65px}h1{font-size:32px}
@@ -44,7 +53,7 @@ nav{margin:5px auto}.brand{justify-content:center;margin-top:6px}.brand svg{widt
 <header><img id=avatar alt=""><div><div class=brand><svg aria-hidden="true" viewBox="0 0 1440 640"><path d="M0 640V0H192L640 448V0H800V640H608L160 192V640ZM880 48L1040 208L1248 0H1440V640H1280V192L1040 432L880 272Z"/></svg><h1></h1></div><p></p></div><nav aria-label="Social profiles"></nav></header>
 <main><button id=hero></button><h2>My songs</h2><section></section></main>
  <dialog aria-labelledby="song"><button class=close aria-label=Close onclick="this.parentNode.close()"></button><div class="cover"><img alt=""><div><h3 id=song></h3><span>Nicky M</span></div></div><div class=switch role=group aria-label="Song options"><button id=listen>Listen</button><button id=lyrics>Lyrics</button></div><article></article></dialog>
-<script src="content.js"></script>
+<script src="content.js?v=lyrics1"></script>
 <script>
 const A=window.ARTIST,q=s=>document.querySelector(s),modal=q('dialog');
 const names={tidal:'TIDAL',pandora:'Pandora',amazonStore:'Amazon Store',itunes:'iTunes Store',yandexMusic:'Yandex Music',anghami:'Anghami',spotify:'Spotify',appleMusic:'Apple Music',youtube:'YouTube',youtubeMusic:'YouTube Music',soundcloud:'SoundCloud',amazonMusic:'Amazon Music',deezer:'Deezer',instagram:'Instagram',tiktok:'TikTok'};
@@ -56,21 +65,28 @@ for(const key of ['instagram','soundcloud','tiktok','spotify','youtube'])img(lin
 
 function show(song,lyrics=false){
  q('dialog h3').textContent=song.title;
- q('#lyrics').hidden=!song.lyrics?.trim();
+ q('.switch').hidden=!song.lyrics?.trim();
  q('#lyrics').setAttribute('aria-pressed',lyrics);
  q('#listen').setAttribute('aria-pressed',!lyrics);
  q('#lyrics').onclick=()=>show(song,true);
  q('#listen').onclick=()=>show(song,false);
  q('.cover img').src=song.cover;q('.cover').style.setProperty('--bg','url("'+song.cover+'")');
  let box=q('article');box.replaceChildren();
- if(lyrics){add(box,'small','Placeholder lyrics');add(box,'pre',song.lyrics)}
+ box.classList.toggle('words',lyrics);
+ if(lyrics){
+   for(const stanza of song.lyrics.trim().split(/\n{2,}/)){
+     const lines=stanza.split('\n');
+     if(/^(Verse( \d+)?|Pre-Chorus|Chorus|Intro|Outro)$/.test(lines[0]))add(box,'h4',lines.shift());
+     if(lines.length)add(box,'p',lines.join('\n'))
+   }
+ }
  else for(const [key,url] of Object.entries(song.links)){
  let a=link(box,'',url),icon=key==='amazonStore'?'amazonmusic':key.toLowerCase();
  if(['anghami','yandexMusic'].includes(key))add(a,'b',key==='anghami'?'A':'Я');
  else img(a,'assets/'+icon+'.svg');
  add(a,'span',names[key]||key)
  }
- if(!modal.open)modal.showModal();modal.scrollTop=0
+ if(!modal.open)modal.showModal();box.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 const latest=A.releases[0],hero=q('#hero');
