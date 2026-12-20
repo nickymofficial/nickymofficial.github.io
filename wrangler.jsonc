@@ -1,6 +1,6 @@
 {
-  "name": "nicky-m-stats",
-  "main": "worker.mjs",
+  "name": "nickymofficial-github-io",
+  "main": "analytics/worker.mjs",
   "compatibility_date": "2026-01-01",
   "workers_dev": true,
   "observability": {
