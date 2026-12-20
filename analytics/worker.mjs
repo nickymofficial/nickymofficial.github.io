@@ -37,7 +37,12 @@ export default {
    if(Number(req.headers.get("Content-Length")??Infinity)>128)return new Response(null,{status:400});
    const {head,month}=await req.json().catch(()=>null)||{};
    if(typeof head!=="string"||!/^[a-f0-9]{40}$/.test(head)||typeof month!=="string"||!/^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(month))return new Response(null,{status:400});
-   return exportStats(env,head,month);
+   try {
+    return await exportStats(env,head,month);
+   } catch (err) {
+    console.error("Analytics export failed", err);
+    return new Response("Analytics export failed",{status:500});
+   }
   }
   if(path==="/" && req.method==="GET"){
    await env.DB.prepare("SELECT 1").first();
