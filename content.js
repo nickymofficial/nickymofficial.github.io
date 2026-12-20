@@ -21,11 +21,12 @@ window.ARTIST = {
         "youtubeMusic": "https://music.youtube.com/watch?v=341LPpObKRA",
         "spotify": "https://open.spotify.com/track/3YD39E0aVOqvDWsBhwm60Y",
         "soundcloud": "https://soundcloud.com/nick_bzhik/dispersion",
-        "deezer": "https://www.deezer.com/us/album/1023220121",
+        "deezer": "https://www.deezer.com/track/4138321611",
         "youtube": "https://www.youtube.com/watch?v=341LPpObKRA",
         "tidal": "https://listen.tidal.com/track/541008029",
-        "amazonMusic": "https://music.amazon.com/albums/B0H7XJ4LCC",
+        "amazonMusic": "https://music.amazon.com/albums/B0H7XJ4LCC?trackAsin=B0H7XJ1VKF",
         "pandora": "https://www.pandora.com/TR:209013997",
+        "shazam": "https://www.shazam.com/song/6788367230/dispersion",
         "itunes": "https://geo.music.apple.com/ua/album/_/6788367226?i=6788367230&mt=1&app=itunes&ls=1",
         "amazonStore": "https://amazon.com/dp/B0H7XJ1VKF"
       }
@@ -45,6 +46,7 @@ window.ARTIST = {
         "amazonMusic": "https://music.amazon.com/albums/B0FPG7YNQ1?trackAsin=B0FPG89L19",
         "tidal": "https://listen.tidal.com/track/457878288",
         "pandora": "https://www.pandora.com/TR:171583524",
+        "shazam": "https://www.shazam.com/song/1837217493/toxic",
         "itunes": "https://geo.music.apple.com/ua/album/_/1837217489?i=1837217493&mt=1&app=itunes&ls=1",
         "amazonStore": "https://amazon.com/dp/B0FPG89L19"
       }
@@ -64,6 +66,7 @@ window.ARTIST = {
         "tidal": "https://listen.tidal.com/track/435705391",
         "amazonMusic": "https://music.amazon.com/albums/B0F8J4HWTQ?trackAsin=B0F8J536T1",
         "pandora": "https://www.pandora.com/TR:159663844",
+        "shazam": "https://www.shazam.com/song/1814111291/were-back-again",
         "itunes": "https://geo.music.apple.com/ua/album/_/1814111288?i=1814111291&mt=1&app=itunes&ls=1",
         "amazonStore": "https://amazon.com/dp/B0F8J536T1"
       }
@@ -83,6 +86,7 @@ window.ARTIST = {
         "amazonMusic": "https://music.amazon.com/albums/B0DRD67GR9?trackAsin=B0DRD6R9DM",
         "tidal": "https://listen.tidal.com/track/407810518",
         "pandora": "https://www.pandora.com/TR:145772627",
+        "shazam": "https://www.shazam.com/song/1787147232/disaster",
         "itunes": "https://geo.music.apple.com/ua/album/_/1787147230?i=1787147232&mt=1&app=itunes&ls=1",
         "anghami": "https://play.anghami.com/song/1192680965?refer=linktree",
         "amazonStore": "https://amazon.com/dp/B0DRD6R9DM"
@@ -103,6 +107,7 @@ window.ARTIST = {
         "amazonMusic": "https://music.amazon.com/albums/B0C54KHSD5?trackAsin=B0C54LLDSS",
         "tidal": "https://listen.tidal.com/track/294487620",
         "pandora": "https://www.pandora.com/TR:94818089",
+        "shazam": "https://www.shazam.com/song/1687571287/traitors",
         "itunes": "https://geo.music.apple.com/ua/album/_/1687571279?i=1687571287&mt=1&app=itunes&ls=1",
         "anghami": "https://play.anghami.com/song/1109098109",
         "amazonStore": "https://amazon.com/dp/B0C54LLDSS"
@@ -123,6 +128,7 @@ window.ARTIST = {
         "amazonMusic": "https://music.amazon.com/albums/B0C2VRNJ9J?trackAsin=B0C2VNPZ6H",
         "tidal": "https://listen.tidal.com/track/289983682",
         "pandora": "https://www.pandora.com/TR:93466276",
+        "shazam": "https://www.shazam.com/song/1683180094/restart",
         "itunes": "https://geo.music.apple.com/ua/album/_/1683180085?i=1683180094&mt=1&app=itunes&ls=1",
         "anghami": "https://play.anghami.com/song/1105880767",
         "amazonStore": "https://amazon.com/dp/B0C2VNPZ6H"
