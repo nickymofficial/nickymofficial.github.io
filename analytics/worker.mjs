@@ -4,31 +4,43 @@ const platforms = new Set(["instagram","tiktok","spotify","youtube","youtubeMusi
 const schema = "CREATE TABLE IF NOT EXISTS counts(day TEXT, page TEXT, event TEXT, song TEXT, platform TEXT, country TEXT, hits INTEGER NOT NULL, PRIMARY KEY(day,page,event,song,platform,country)) WITHOUT ROWID";
 const headers = {"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store"};
 async function exportStats(env,head,month){
+ let stage='setup';
+ try {
  if(!env.STATS_GITHUB_TOKEN)return new Response(null,{status:503});
  if(!env.DB || typeof env.DB.prepare!=="function")return new Response("D1 binding missing",{status:500});
  const base='https://api.github.com/repos/nickymofficial/nicky-m-stats';
  const headers={Authorization:'Bearer '+env.STATS_GITHUB_TOKEN,'User-Agent':'Nicky-M-Stats',Accept:'application/vnd.github+json'};
+ stage='repository fetch';
  const repo=await fetch(base,{headers,redirect:'error'});
  if(!repo.ok)throw Error('Stats repository unavailable');
+ stage='repository metadata';
  const meta=await repo.json();
  if(meta.private!==true||String(meta.id)!=='1504662233')throw Error('Private repository required');
+ stage='reference fetch';
  const ref=await fetch(base+'/git/ref/heads/main',{headers,redirect:'error'});
  if(!ref.ok)throw Error('Cannot verify repository reference');
+ stage='reference validation';
  if((await ref.json()).object.sha!==head)return new Response(null,{status:403});
+ stage='database schema';
  await env.DB.prepare(schema).run();
  for(const m of [month]){
+  stage='database query';
   const rows=await env.DB.prepare("SELECT day,page,event,song,platform,country,hits FROM counts WHERE day BETWEEN ? AND ? ORDER BY day,page,event,song,platform,country").bind(m+'-01',m+'-31').all();
-  if(!rows.results.length)continue;
+  stage='report encoding';
   const content=btoa(Array.from(new TextEncoder().encode(JSON.stringify(rows.results,null,1)),b=>String.fromCharCode(b)).join(""));
   const url=base+'/contents/reports/'+m+'.json';
+  stage='previous report fetch';
   const prev=await fetch(url,{headers,redirect:'error'});
   if(!prev.ok&&prev.status!==404)throw Error('Cannot read previous report');
+  stage='previous report parsing';
   const old=prev.ok?await prev.json():{};
   if(old.content?.replace(/\s/g,'')===content)continue;
+  stage='report write';
   const write=await fetch(url,{method:'PUT',headers:{...headers,'Content-Type':'application/json'},redirect:'error',body:JSON.stringify({message:'Update music analytics '+m,content,sha:old.sha})});
   if(!write.ok)throw Error('Export failed '+write.status);
  }
  return new Response(null,{status:204});
+ } catch(err) { console.error('Export stage',stage,err); return new Response('Export failed at '+stage+' ('+(err instanceof TypeError?'TypeError':err instanceof SyntaxError?'SyntaxError':'Error')+')',{status:500}); }
 }
 export default {
 
