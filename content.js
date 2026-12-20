@@ -36,14 +36,17 @@ window.ARTIST = {
       "lyrics": "Intro\nSo toxic\nToxic\nYou are so toxic\n\nVerse 1\nYou give me gas and\nI give you light\nIt’s not okay\nYou are parasite\nDon’t ever tell me\nTo start all over\n\nThere’s times when I\nCan get a flue\nIt doesn’t mean that\nYou are the cure\nI’m like a country\nI’m independent\n\nPre-Chorus\nPay\nAll I want\nIs you to\nPay\nKeep your distance\nStay away\nI’m done with your\nToxic behaviour\n\nFight\nAll you want is\nJustified\nI just want you\nOut of sight\nI’m done with your\nToxic behaviour\n\nChorus\nYou’ve put a spell on me\nAnd I fell\nNever the less\nI’ll put you in cell\nEveryone gets\nThat you went too far\nBut they are smiling\nWhenever you are\n\nAnd I feel the cold\nOf your arms\nHiding neck\nWhen anyone comes\nBut I know there’s a way\nWe can find\nThe end of this game\n\nVerse 2\nClosing my eyes when\nYou take a bite\nWant to explode like\nA dynamite\nIt hurts like hell\nBut pain is motivator\n\nYou give me gas and\nI give you light\nIt’s not okay\nYou are parasite\nMy only dream is\nThis to be over",
       "cover": "assets/toxic.webp",
       "links": {
-        "appleMusic": "https://geo.music.apple.com/ua/album/_/1837217489?mt=1&app=music&ls=1",
-        "spotify": "https://open.spotify.com/album/3HFoimIiXxG4DhNoYjopcY",
+        "appleMusic": "https://geo.music.apple.com/ua/album/_/1837217489?i=1837217493&mt=1&app=music&ls=1",
+        "youtubeMusic": "https://music.youtube.com/watch?v=oMf81W_wdVE",
+        "spotify": "https://open.spotify.com/track/1Q6e9TS1CKUtnzYVGCzg8A",
         "soundcloud": "https://soundcloud.com/nick_bzhik/toxic",
-        "amazonMusic": "https://music.amazon.com/albums/B0FPG7YNQ1",
-        "itunes": "https://geo.music.apple.com/ua/album/_/1837217489?mt=1&app=itunes&ls=1",
-        "tidal": "https://listen.tidal.com/album/457878287",
-        "pandora": "https://www.pandora.com/AL:52966672",
-        "amazonStore": "https://amazon.com/dp/B0FPG7YNQ1"
+        "deezer": "https://www.deezer.com/track/3537077241",
+        "youtube": "https://www.youtube.com/watch?v=oMf81W_wdVE",
+        "amazonMusic": "https://music.amazon.com/albums/B0FPG7YNQ1?trackAsin=B0FPG89L19",
+        "tidal": "https://listen.tidal.com/track/457878288",
+        "pandora": "https://www.pandora.com/TR:171583524",
+        "itunes": "https://geo.music.apple.com/ua/album/_/1837217489?i=1837217493&mt=1&app=itunes&ls=1",
+        "amazonStore": "https://amazon.com/dp/B0FPG89L19"
       }
     },
     {
@@ -93,9 +96,16 @@ window.ARTIST = {
       "links": {
         "appleMusic": "https://geo.music.apple.com/ua/album/_/1687571279?i=1687571287&mt=1&app=music&ls=1",
         "youtubeMusic": "https://music.youtube.com/watch?v=xaZx992kUOg",
+        "spotify": "https://open.spotify.com/track/1udC02Jkl3pdYu1kBp17ya",
         "soundcloud": "https://soundcloud.com/nick_bzhik/traitors",
         "deezer": "https://www.deezer.com/track/2281112057",
-        "spotify": "https://open.spotify.com/track/1udC02Jkl3pdYu1kBp17ya?si=09fce5fb068b47d4"
+        "youtube": "https://www.youtube.com/watch?v=xaZx992kUOg",
+        "amazonMusic": "https://music.amazon.com/albums/B0C54KHSD5?trackAsin=B0C54LLDSS",
+        "tidal": "https://listen.tidal.com/track/294487620",
+        "pandora": "https://www.pandora.com/TR:94818089",
+        "itunes": "https://geo.music.apple.com/ua/album/_/1687571279?i=1687571287&mt=1&app=itunes&ls=1",
+        "anghami": "https://play.anghami.com/song/1109098109",
+        "amazonStore": "https://amazon.com/dp/B0C54LLDSS"
       }
     },
     {
@@ -104,11 +114,18 @@ window.ARTIST = {
       "lyrics": "Verse 1\nNo one is watching\nBut I’m still looking by\nSo long I’ve been walking\nBut I still don’t know why\n\nYears are passing\nMe being pretty the same\nI wonder what should’ve would’ve happen\nIf I’d never came\n\nChorus\nCould you please\nGive me a button\nSo I could restart\nI’ve done playing\nAnd I’m not blaming\nJust wanna stop falling apart\n\nVerse 2\nDepression is this kind of shit\nThat no one seems to believe\nBut when your brains on the ground\nThey say “He seems to had it”\n\nI listen music and\nPretend I wrote all of it\nBut truth is that I had\nDrank a whole lot of shit\n\nMy friend’s girlfriend said\nThat I am not pleasant guy\nSometimes I really say things\nJust to make someone cry\n\nI so much hate that I wrote\nSo many songs about ex\nBut how pathetic I look\nTrying remember my last sex\n\nI’d like to ask my parents\nHow should I get of the shelf\nBut they usually say\n“Son, please go fuck yourself”",
       "cover": "assets/restart.jpg",
       "links": {
-        "appleMusic": "https://itunes.apple.com/album/id/1683180085",
-        "spotify": "https://open.spotify.com/track/4XzBVmeFTitWXlHZQo9zJB?si=f00ce9e732e6453c",
-        "soundcloud": "https://soundcloud.com/nick_bzhik/restart",
+        "appleMusic": "https://geo.music.apple.com/ua/album/_/1683180085?i=1683180094&mt=1&app=music&ls=1",
         "youtubeMusic": "https://music.youtube.com/watch?v=5eTyrRIdu3A&feature=share",
-        "deezer": "https://www.deezer.com/track/2244237587"
+        "spotify": "https://open.spotify.com/track/4XzBVmeFTitWXlHZQo9zJB",
+        "soundcloud": "https://soundcloud.com/nick_bzhik/restart",
+        "deezer": "https://www.deezer.com/track/2244237587",
+        "youtube": "https://www.youtube.com/watch?v=5eTyrRIdu3A",
+        "amazonMusic": "https://music.amazon.com/albums/B0C2VRNJ9J?trackAsin=B0C2VNPZ6H",
+        "tidal": "https://listen.tidal.com/track/289983682",
+        "pandora": "https://www.pandora.com/TR:93466276",
+        "itunes": "https://geo.music.apple.com/ua/album/_/1683180085?i=1683180094&mt=1&app=itunes&ls=1",
+        "anghami": "https://play.anghami.com/song/1105880767",
+        "amazonStore": "https://amazon.com/dp/B0C2VNPZ6H"
       }
     },
     {
