@@ -9,7 +9,7 @@ dialog{width:min(92%,430px);border:0;border-radius:18px;padding:26px;color:inher
 dialog{padding:0;width:min(94%,448px);height:min(720px,88dvh);max-height:88dvh;background:#f6f5f2;box-shadow:0 25px 90px #0005}
 .cover{display:flex;align-items:center;gap:17px;padding:24px 48px 24px 22px;position:relative;isolation:isolate;overflow:hidden;color:white;background:#17151b}
 .cover:before{content:'';position:absolute;inset:-35%;background:var(--bg) center/cover;filter:blur(26px);opacity:.43;z-index:-1}
-.cover .zoom{width:29%;flex:none}.cover img{width:100%;border-radius:6px;box-shadow:0 6px 18px #0005}.cover span{font-size:14px;color:#fffd}h3{margin:0 0 6px;letter-spacing:-1px;font-size:clamp(20px,6vw,29px)}
+.cover .zoom{width:29%;flex:none}.cover img{width:100%;border-radius:6px;box-shadow:0 6px 18px #0005}.cover span{font-size:14px;color:#fffd}h3{margin:0 0 1px;letter-spacing:-1px;font-size:clamp(20px,6vw,29px)}
 dialog .close{position:absolute;z-index:2;top:12px;right:12px;background:#13131677;color:white;width:34px;height:34px;border-radius:50%;justify-content:center}
 article{padding:16px;display:grid;gap:6px}dialog a{background:white;padding:12px 14px;justify-content:flex-start;gap:12px;font-weight:bold;font-size:15px;border:1px solid #0000000c;border-radius:12px}dialog a:after{margin-left:auto;color:#666;font-size:18px}dialog a:hover{background:#ebe9e4;color:black;opacity:1}dialog a img,dialog a b{width:25px;text-align:center}dialog a b{color:#cf352e;font-size:20px}pre{margin:4px}body:has(dialog[open]){overflow:hidden}
 
@@ -93,7 +93,7 @@ background:linear-gradient(155deg,#ffffffdb,#f8f5efcb 52%,#cdd4db99),url(/lg/win
 @media(prefers-reduced-motion:reduce){#snow{display:none}}
 
 .cover #song{margin-left:-.075em}.cover #song+span{margin-left:-1px}
-#share-song{display:flex;align-items:center;gap:7px;min-height:38px;margin:-2px 0 -8px -11px;padding:0 9px;border:0;border-radius:9px;background:transparent;color:white}
+#share-song{display:flex;align-items:center;gap:7px;min-height:38px;margin:3px 0 -8px -11px;padding:0 9px;border:0;border-radius:9px;background:transparent;color:white}
 #share-song span{font:600 14px Arial;color:inherit}
 #share-song:focus-visible{outline:2px solid white}
 @media(hover:hover){#share-song:hover{background:#ffffff1a}}
