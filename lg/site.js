@@ -116,6 +116,7 @@ add(info,'i',live?'Listen now ↗︎':'Read lyrics');
     tile.height = strip * 2;
     const ctx = tile.getContext('2d');
     if (!ctx) return;
+    ctx.filter = "saturate(0.55) brightness(0.85) contrast(2.5)";
     ctx.drawImage(art, 0, 0);
     ctx.translate(0, tile.height);
     ctx.scale(1, -1);
