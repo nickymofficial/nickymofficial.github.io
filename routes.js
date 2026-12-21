@@ -3,15 +3,35 @@
  const homeTitle = root === '/' ? 'Nicky M — Official Website | Music & Lyrics' : 'Lost Generations — Nicky M';
  const path = song => root + song.id + '/';
  const current = () => A.releases.find(song => path(song) === location.pathname);
- const copy = q('#copy-link');
+ const share = q('#share-song');
+ const label = share.querySelector('span');
  let timer;
- copy.onclick = async () => {
-   const url = location.origin + location.pathname;
+ function resetShare() {
+   clearTimeout(timer);
+   label.textContent = 'Share';
+ }
+ share.onclick = async () => {
+   const song = current();
+   if (!song) return;
+   const url = location.origin + path(song);
+   const data = {title: song.title + ' — Nicky M', url};
+   resetShare();
+   if (navigator.share) {
+     try {
+       if (!navigator.canShare || navigator.canShare(data)) {
+         await navigator.share(data);
+         return;
+       }
+     } catch (error) {
+       if (error.name === 'AbortError') return;
+     }
+   }
+   if (current() !== song) return;
    try {
      await navigator.clipboard.writeText(url);
-     copy.textContent = 'Copied!';
-     clearTimeout(timer);
-     timer = setTimeout(() => copy.textContent = 'Copy link', 1800);
+     if (current() !== song) return;
+     label.textContent = 'Link copied!';
+     timer = setTimeout(resetShare, 1800);
    } catch {
      window.prompt('Copy song link', url);
    }
@@ -21,7 +41,7 @@
    if (photo.open) photo.close();
    document.title = song ? song.title + ' — Nicky M' : homeTitle;
    if (song) {
-     copy.textContent = 'Copy link';
+     resetShare();
      show(song);
    } else if (modal.open) modal.close();
  }
