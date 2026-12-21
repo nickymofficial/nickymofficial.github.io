@@ -30,7 +30,7 @@ section{display:grid;gap:16px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand svg{width:78px;fill:#103f4b}
 h1{border-left:1px solid #103f4b55;padding-left:14px;line-height:.9;font-size:37px;letter-spacing:-2px}
-header p{margin-top:10px}
+header p{margin-top:10px;color:#29272b;font-weight:600;text-shadow:0 0 5px #fff,0 1px 2px #fffd}
 #hero i{transition:background .15s}
 #hero i:hover,#hero:focus-visible i{background:#e8e7e5}
 .switch{display:flex;background:#e9e8e6;border-radius:12px;padding:4px;margin:14px 16px 0;position:sticky;top:0;z-index:1}
@@ -69,7 +69,7 @@ background:linear-gradient(155deg,#ffffffdb,#f8f5efcb 52%,#cdd4db99),url(/lg/win
 @media(max-width:820px),(max-aspect-ratio:1/1){body:before{background-position:center,center top;background-size:cover,max(100vw,195vh) auto}}
 .brand svg{fill:#262429}
 #hero{background:#242327;gap:6%}
-#hero:before{background:linear-gradient(100deg,#19181d66,#141316dc),url(/lg/winter-hd.webp) center 3%/cover;filter:blur(3px);opacity:1;inset:-8px}
+#hero:before{background:linear-gradient(100deg,#19181d66,#141316dc),url(/lg/winter-hd.webp) center 3%/cover;filter:blur(2px);opacity:1;inset:-5px}
 #hero strong{font-size:clamp(23px,6.15vw,57px);line-height:1.02;max-width:11em}
 .bar .accent{font:inherit;margin:0}.accent{color:#bd1017}
 #hero .accent,.cover .accent{color:#ff5157;font:inherit}
