@@ -105,3 +105,27 @@ let info=add(hero,'span');info.className='details';
 add(info,'em',live?'Latest release':'New single · 31 Dec 2026');
 label(add(info,'strong'),latest.title);
 add(info,'i',live?'Listen now ↗︎':'Read lyrics');
+
+// Mirror the title-free top strip of the original artwork at native resolution.
+(() => {
+  const art = new Image();
+  art.onload = () => {
+    const tile = document.createElement('canvas');
+    const strip = 448;
+    tile.width = art.naturalWidth;
+    tile.height = strip * 2;
+    const ctx = tile.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(art, 0, 0);
+    ctx.translate(0, tile.height);
+    ctx.scale(1, -1);
+    ctx.drawImage(art, 0, 0, tile.width, strip, 0, 0, tile.width, strip);
+    tile.toBlob(blob => {
+      if (!blob) return;
+      const root = document.documentElement;
+      root.style.setProperty('--paint', 'url("' + URL.createObjectURL(blob) + '")');
+      root.classList.add('paint-ready');
+    });
+  };
+  art.src = '/assets/full/lost-generations.webp';
+})();
