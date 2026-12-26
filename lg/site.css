@@ -70,14 +70,14 @@ background:linear-gradient(155deg,#ffffffdb,#f8f5efcb 52%,#cdd4db99),url(/lg/win
 .brand svg{fill:#262429}
 html:not(.previous-design) #hero{background:#242327;gap:6%}
 html:not(.previous-design) #hero:before{background:linear-gradient(100deg,#19181d66,#141316dc),url(/lg/winter-hd.webp) center 3%/cover;filter:blur(2px);opacity:1;inset:-5px}
-html:not(.previous-design) #hero strong{font-size:clamp(23px,6.15vw,57px);line-height:1.02;max-width:11em}
+#hero strong{font-size:min(5.35vw,50px);line-height:1.08;white-space:nowrap}
 .bar .accent{font:inherit;margin:0}.accent{color:#bd1017}
 #hero .accent,.cover .accent{color:#ff5157;font:inherit}
 #hero .art{position:relative;width:39%;flex:none}
 #hero .art img{width:100%;display:block}
 .art video{position:absolute;inset:0;width:100%;height:100%;border-radius:5px;pointer-events:none;opacity:0}
 .art video.playing{opacity:1}
-@media(max-width:680px){html:not(.previous-design) #hero strong{font-size:6vw;margin:8px 0 14px}html:not(.previous-design) #hero em{font-size:clamp(9px,2.45vw,12px);letter-spacing:.04em}html:not(.previous-design) #hero .art{width:40%}html:not(.previous-design) #hero{padding:4%;gap:5%}}
+@media(max-width:680px){#hero strong{margin:8px 0 14px}html:not(.previous-design) #hero em{font-size:clamp(9px,2.45vw,12px);letter-spacing:.04em}html:not(.previous-design) #hero .art{width:40%}html:not(.previous-design) #hero{padding:4%;gap:5%}}
 #snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
 #snow span{position:absolute;top:-40px;filter:drop-shadow(0 0 1px #65779abd);animation:fall linear infinite}
 #snow svg{width:100%;display:block;animation:spin 29s linear infinite}
@@ -127,4 +127,4 @@ html.previous-design body:before{
  linear-gradient(155deg,#ffe5e3 0%,#fff3f4 42%,#eeeaf3 72%,#dce5f6 100%)}
 .previous-design .brand svg{fill:#103f4b}
 .previous-design header p{color:#686566;font-weight:400;text-shadow:none}
-.previous-design .accent,.previous-design #hero .accent,.previous-design .cover .accent{color:inherit}
+.previous-design #hero:before{background-image:url(/assets/dispersion.jpeg)}
