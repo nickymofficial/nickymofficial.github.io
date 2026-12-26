@@ -1,0 +1,46 @@
+section .bar{isolation:isolate;overflow:hidden}
+.bar .scene{
+ position:absolute;inset:0;pointer-events:none;z-index:-1;margin:0;
+ opacity:var(--strength,.31);transition:opacity .4s,transform .5s;
+ mask-image:linear-gradient(90deg,transparent 14%,#00000007 25%,#00000020 36%,#00000049 46%,#00000080 56%,#000000ba 66%,#000000ea 76%,black 85%,#000b)
+}
+.bar[href$="/lost-generations/"] .scene{
+ --strength:.32;background:#bab7b5 url(/lg/cover.webp) 100% 81%/max(82%,400px) auto no-repeat
+}
+.bar[href$="/dispersion/"] .scene{
+ background:url(assets/cards/stars.svg) right center/auto 100% no-repeat,linear-gradient(155deg,#ffa2a8 22%,#ed3947 59%,#33132e 77%,#071124 93%)
+}
+.bar[href$="/toxic/"] .scene{
+ --strength:.37;background:#062b30 url(assets/cards/scenes.webp) right .4%/auto 304% no-repeat
+}
+.bar[href$="/we-re-back-again/"] .scene{
+ --strength:.39;background:url(assets/cards/scenes.webp) left 52%/190% 450% no-repeat
+}
+.bar[href$="/disaster/"] .scene{
+ --strength:.45;background:repeating-linear-gradient(transparent 0 2px,#080e1d55 2px 3px),#062b34 url(assets/cards/disaster.webp) right center/auto 104% no-repeat
+}
+.bar[href$="/traitors/"] .scene{
+ background:linear-gradient(110deg,#0077ac 55%,#163d54 72%,#ff5516 90%)
+}
+.bar[href$="/traitors/"] .scene:after{
+ content:"";position:absolute;right:0;height:100%;aspect-ratio:540/136;
+ background:url(assets/cards/mountains.svg) center/contain no-repeat;
+ mask-image:linear-gradient(90deg,transparent,black 27%)
+}
+.bar[href$="/restart/"] .scene{--strength:.77;background:#e37b73;container-type:size}
+.bar[href$="/restart/"] .scene:after{
+ content:"";position:absolute;top:0;right:0;width:100cqh;height:365cqh;
+ transform-origin:top right;transform:rotate(90deg) translateX(100%);
+ background:url(assets/restart.jpg) left 33%/330% 115% no-repeat;
+ mask-image:linear-gradient(transparent,black 28%,black 72%,transparent)
+}
+.bar[href$="/get-out/"] .scene{background:#151419}
+@media(max-width:680px){
+ .bar .scene{mask-image:linear-gradient(90deg,transparent 20%,#0000000a 32%,#00000029 43%,#00000062 54%,#000000ae 65%,#000000ed 76%,black 84%,#000b)}
+ .bar[href$="/toxic/"] .scene{background-position-x:calc(100% + 38px)}
+ .bar[href$="/disaster/"] .scene{background-position-x:0,calc(100% + 9px)}
+}
+@media(hover:hover){
+ .bar:hover .scene{opacity:calc(var(--strength,.31) + .06);transform:scale(1.04) translateX(-4px)}
+}
+@media(prefers-reduced-motion:reduce){.bar .scene{transition:none;transform:none!important}}

@@ -36,7 +36,7 @@ function build(prefix,songs,template) {
   const rows = songs.map((song,i)=>{
     const title = escape(song.title);
     const label = !i && song.id==='lost-generations' ? title.slice(0,-1)+'<span class="accent">s</span>' : title;
-    return '<a class="bar" href="/'+prefix+song.id+'/"><img alt="" src="'+escape(song.cover)+'"><b>'+label+'</b></a>';
+    return '<a class="bar" href="/'+prefix+song.id+'/"><img alt="" src="'+escape(song.cover)+'"><b>'+label+'</b><span class="scene" aria-hidden="true"></span></a>';
   });
   const html = template.replace(schema,()=>graph([...identity,...songs.map(s=>recording(s,base))]))
     .replace(/<main>.*?<\/main>/s,()=>'<main><a id="hero" href="/'+prefix+songs[0].id+'/"></a><h2>My songs</h2><section>\n'+rows.join('\n')+'\n</section></main>')
