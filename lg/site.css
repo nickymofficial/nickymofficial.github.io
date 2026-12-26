@@ -112,10 +112,13 @@ background:linear-gradient(155deg,#ffffffdb,#f8f5efcb 52%,#cdd4db99),url(/lg/win
 }
 
 #design-switch[hidden]{display:none}
-#design-switch{
- margin:auto;min-height:44px;padding:0 18px;border-radius:24px;
- border:1px solid #18171940;background:#ffffff78;font-size:14px;
-}
+#design-switch{margin:auto;font-size:14px;position:relative;padding:0 16px 0 68px;min-height:54px;border:1px solid #ffffffb0;border-radius:18px;background:#ffffff94;backdrop-filter:blur(12px);box-shadow:0 5px 14px #30212816;font-weight:600;letter-spacing:-.25px}
+#design-switch:before,#design-switch:after{content:"";position:absolute;left:15px;width:26px;height:30px;border:2px solid white;border-radius:7px;box-shadow:0 2px 6px #23162740;transform:rotate(-13deg);background:var(--paint,url(/lg/winter.webp)) center top/145px auto;transition:transform .25s ease}
+#design-switch:after{background:radial-gradient(circle at top right,#ffacbd,transparent 75%),linear-gradient(150deg,white,#ffeaeb,#b5d3fa);transform:translate(15px,2px) rotate(10deg)}
+.previous-design #design-switch:before{z-index:1}
+#design-switch:is(:hover,:focus-visible):before{transform:translate(-4px,-3px) rotate(-21deg)}
+#design-switch:is(:hover,:focus-visible):after{transform:translate(19px,-2px) rotate(17deg)}
+@media(prefers-reduced-motion:reduce){#design-switch:before,#design-switch:after{transition:none}}
 #design-switch:hover,#design-switch:focus-visible{background:#fff}
 html.previous-design{background:#f6ecf1}
 html.previous-design body:before{
