@@ -110,3 +110,21 @@ background:linear-gradient(155deg,#ffffffdb,#f8f5efcb 52%,#cdd4db99),url(/lg/win
  .paint-ready body:before{background-size:cover,1120px auto}
  .paint-ready #hero:before{background-size:cover,1080px auto}
 }
+
+#design-switch[hidden]{display:none}
+#design-switch{
+ margin:auto;min-height:44px;padding:0 18px;border-radius:24px;
+ border:1px solid #18171940;background:#ffffff78;font-size:14px;
+}
+#design-switch:hover,#design-switch:focus-visible{background:#fff}
+html.previous-design{background:#f6ecf1}
+html.previous-design body:before{
+ background:
+ radial-gradient(ellipse 68% 65% at 8% 2%,#fff 9%,#fffafaed 32%,transparent 86%),
+ radial-gradient(ellipse 84% 74% at 93% 18%,#ffc8cd 0%,#ffdbde 35%,transparent 89%),
+ linear-gradient(155deg,#ffe5e3 0%,#fff3f4 42%,#eeeaf3 72%,#dce5f6 100%)}
+.previous-design .brand svg{fill:#103f4b}
+.previous-design header p{color:#686566;font-weight:400;text-shadow:none}
+.previous-design #hero{background:#100c14}
+html.previous-design #hero:before{background:var(--art) center/cover;filter:blur(50px);opacity:.54}
+.previous-design .accent,.previous-design #hero .accent,.previous-design .cover .accent{color:inherit}

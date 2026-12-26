@@ -130,3 +130,10 @@ add(info,'i',live?'Listen now ↗︎':'Read lyrics');
   };
   art.src = '/assets/full/lost-generations.webp';
 })();
+
+const designSwitch = document.getElementById('design-switch');
+designSwitch.hidden = false;
+designSwitch.addEventListener('click', () => {
+  const previous = document.documentElement.classList.toggle('previous-design');
+  designSwitch.textContent = previous ? 'Back to current design' : 'View previous design';
+});
